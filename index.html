@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#91d9ff">
+  <title>Peter · 个人网站</title>
+  <meta name="description" content="Peter 的个人网站。在上海交大读书，写代码、听音乐、写英文诗。这里有我的经历、随笔和项目。">
+  <link rel="icon" href="art/cat.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/jersey10.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/dmsans.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="art/hero.png" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="projects.css">
+  <link rel="stylesheet" href="life.css">
+  <link rel="stylesheet" href="mini.css">
+  <link rel="stylesheet" href="ipod.css">
+  <script src="tracks.js" defer></script>
+  <script src="journals.js" defer></script>
+  <script src="player.js" defer></script>
+  <script src="portfolio.js" defer></script>
+  <script src="life.js" defer></script>
+  <script src="mini.js" defer></script>
+  <script src="ipod.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <defs>
+    <symbol id="gh" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58l-.02-2.24c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.32.76-1.62-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1-.32 3.3 1.23A11.55 11.55 0 0 1 12 6.08c1.02 0 2.04.14 3 .4 2.3-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.18a4.63 4.63 0 0 1 1.23 3.22c0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22l-.01 3.32c0 .32.22.7.83.58A12 12 0 0 0 12 .3Z"/>
+    </symbol>
+    <symbol id="folder" viewBox="0 0 24 22">
+      <path fill="#19243e" d="M2 2h8v2h2v1h10v2h1v12h-2v1H3v-1H1V3h1z"/>
+      <path fill="#ffab33" d="M3 4h6v2h2v1h10v10H3z"/>
+      <path fill="#fff8d0" d="M4 8h16v5H4z"/>
+      <path fill="#19243e" d="M2 10h9V9h11v2H12v1H2z"/>
+      <path fill="#ffda4b" d="M3 12h9v-1h9v7H3z"/>
+      <path fill="#fff494" d="M3 12h9v-1h9v1h-9v1H3z"/>
+      <path fill="#f39920" d="M3 17h18v1H3z"/>
+    </symbol>
+    <symbol id="notes" viewBox="0 0 20 20">
+      <path fill="currentColor" d="M6 4h4V3h4V2h4v13h-1v1h-4v-1h-1v-2h1v-1h3V6h-4v1H8v10H7v1H3v-1H2v-2h1v-1h3z"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 15 17">
+      <path fill="#20233e" d="M6 0h3v3h1v2h2v2h3v3h-3v2h-2v2H9v3H6v-3H5v-2H3v-2H0V7h3V5h2V3h1z"/>
+      <path fill="#ffb42b" d="M7 2h1v3h1v2h2v1h2v1h-2v1H9v2H8v3H7v-3H6v-2H4V9H2V8h2V7h2V5h1z"/>
+      <path fill="#ffe956" d="M7 3h1v3h1v2h2v1H8v2H7v1H6v-2H5V9H3V8h2V7h1V6h1z"/>
+    </symbol>
+    <symbol id="plus" viewBox="0 0 20 20">
+      <path fill="currentColor" d="M9 3h2v6h6v2h-6v6H9v-6H3V9h6z"/>
+    </symbol>
+  </defs>
+</svg>
+<a href="#music" class="skip"><span class="zh" lang="zh-CN">跳到正文</span><span class="en" lang="en">Skip to content</span></a>
+<main><section class="scene" aria-labelledby="hello"><div class="landscape" aria-hidden="true"></div>
+<header class="container header"><a class="logo" href="#top"><img src="art/cat.svg" alt="" width="44" height="38">Peter</a><nav id="main-nav" data-zh="主导航" data-en="Main navigation" aria-label="主导航"><a href="#music"><span class="zh" lang="zh-CN">专辑墙</span><span class="en" lang="en">Albums</span></a><a href="#projects"><span class="zh" lang="zh-CN">项目</span><span class="en" lang="en">Projects</span></a><a href="#about"><span class="zh" lang="zh-CN">关于我</span><span class="en" lang="en">About</span></a><a href="#writing"><span class="zh" lang="zh-CN">随笔与诗</span><span class="en" lang="en">Writing</span></a></nav><div class="utility"><button id="lang" type="button" data-zh="Switch to English" data-en="切换到中文" aria-label="Switch to English"><span class="zh" lang="zh-CN">EN</span><span class="en" lang="en">中文</span></button><button type="button" id="menu" aria-controls="main-nav" aria-expanded="false" data-zh="导航菜单" data-en="Navigation menu" aria-label="导航菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h18v3H3zm0 7h18v3H3zm0 7h18v3H3z"/></svg></button></div></header>
+<div class="container intro"><h1 id="hello">Hi, I'm Peter!<span class="sparkles" aria-hidden="true"><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg></span></h1><p><span class="zh" lang="zh-CN">我从小就知道我要“干点什么”，<br class="desktop">也许是写小说，也许是成为诗人，<span class="last-thought">也许是去闹革命。</span></span><span class="en" lang="en">As a kid I knew I had to do <em>something</em>.<br class="desktop"> Write a novel, maybe. Become a poet.<br class="desktop"> Maybe start a revolution.</span></p><div class="actions"><a href="#about" class="btn primary"><svg aria-hidden="true" class="folder"><use href="#folder"/></svg><span class="zh" lang="zh-CN">认识一下</span><span class="en" lang="en">About me</span></a><button type="button" class="btn music" aria-pressed="false" id="play"><svg aria-hidden="true" class=""><use href="#notes"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="play-label"><span class="zh" lang="zh-CN">听首歌</span><span class="en" lang="en">Play a song</span></span></button><span id="music-status" class="sr" role="status"></span></div></div></section>
+
+<section class="record" id="music" aria-labelledby="tune-title">
+  <div class="container listening-room"><div class="crate-heading">
+   <div><h2 id="tune-title"><span class="zh" lang="zh-CN">专辑墙</span><span class="en" lang="en">Album wall</span></h2><p><span class="zh" lang="zh-CN">这里有两首《月光》。一首是德彪西，另一首是 Kamasi Washington。</span><span class="en" lang="en">There are two versions of Clair de Lune here. Pascal Rogé plays Debussy. Kamasi Washington takes it somewhere else.</span></p></div>
+    <div class="crate-btns"><button id="more-songs" type="button"><span class="zh" lang="zh-CN">换一批</span><span class="en" lang="en">Shuffle</span></button><button id="open-ipod" type="button"><span class="zh" lang="zh-CN">打开 iPod</span><span class="en" lang="en">Open iPod</span>  ↗</button></div></div>
+   <div class="sleeves" id="sleeves"></div>
+   <div class="my-music"><button type="button" data-open="my-album"><span class="tiny-cd" aria-hidden="true"></span><span class="zh" lang="zh-CN">哦对了，我还做过一张专辑。</span><span class="en" lang="en">Oh, and I made an album once.</span> +</button>
+   <a href="https://music.163.com/playlist?id=18203230248" target="_blank" rel="noopener noreferrer"><span class="zh" lang="zh-CN">网易云歌单</span><span class="en" lang="en">Playlist on NetEase</span> ↗</a></div>
+  </div><details class="shelf-extra"><summary class="container"><span class="zh" lang="zh-CN">我最喜欢的三张 2010 年代专辑，还有八小节试听</span><span class="en" lang="en">My top three records of the 2010s and an eight-bar demo</span><svg aria-hidden="true"><use href="#plus"/></svg></summary><div class="container chapter stereo"><div class="listening"><h3 class="rank-heading"><span class="zh" lang="zh-CN">我的唱片架</span><span class="en" lang="en">On my shelf</span></h3><p><span class="zh" lang="zh-CN">如果只能留下三张 2010 年代的专辑，我会选这三张。</span><span class="en" lang="en">If I could keep three records from the 2010s, these would be my picks.</span></p><ol><li><span class="disc d0" aria-hidden="true"></span><div><strong>Memories…Do Not Open</strong><div>The Chainsmokers</div></div></li><li><span class="disc d1" aria-hidden="true"></span><div><strong>The Life of Pablo</strong><div>Kanye West</div></div></li><li><span class="disc d2" aria-hidden="true"></span><div><strong>Blonde</strong><div>Frank Ocean</div></div></li></ol><button type="button" data-open="decade" class="why"><span class="zh" lang="zh-CN">为什么把烟鬼排在第一？</span><span class="en" lang="en">Why The Chainsmokers?</span></button></div><div class="instrument"><div class="tape-title"><strong><span class="zh" lang="zh-CN">山坡上的八小节</span><span class="en" lang="en">Eight bars on the hill</span></strong><span>88 BPM</span></div><p><span class="zh" lang="zh-CN">网站主题曲。换个调试试，听听同一段旋律的变化。</span><span class="en" lang="en">The theme for this site. Change the key to hear the same melody at a different pitch.</span></p><div class="roll" aria-hidden="true"><div class="sequence"></div><div class="playhead"></div></div><div class="deck"><button type="button" class="btn music" aria-pressed="false" data-player id="listen"><svg aria-hidden="true" class=""><use href="#notes"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="play-label"><span class="zh" lang="zh-CN">播放音乐</span><span class="en" lang="en">Play music</span></span></button><div class="keys" role="group" data-zh="选择调性" data-en="Choose a key" aria-label="选择调性"><button type="button" data-offset="0" aria-pressed="true">C</button><button type="button" data-offset="2" aria-pressed="false">D</button><button type="button" data-offset="5" aria-pressed="false">F</button></div></div></div></div></details></section>
+
+<section class="container portfolio" id="projects" aria-labelledby="work-title">
+    <div class="section-line">
+      <h2 id="work-title"><span class="zh" lang="zh-CN">项目</span><span class="en" lang="en">Projects</span></h2>
+      <div class="switch" role="group" aria-label="项目布局" data-zh="项目布局" data-en="Project layout">
+        <button type="button" aria-label="网格视图" data-zh="网格视图" data-en="Grid view" aria-pressed="true" data-view="grid"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M2 2h7v7H2zm9 0h7v7h-7zM2 11h7v7H2zm9 0h7v7h-7z"/></svg></button>
+        <button type="button" aria-label="列表视图" data-zh="列表视图" data-en="List view" aria-pressed="false" data-view="list"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M1 3h3v3H1zm5 0h13v3H6zM1 9h3v3H1zm5 0h13v3H6zM1 15h3v3H1zm5 0h13v3H6z"/></svg></button>
+      </div>
+    </div>
+    <div class="cards" data-layout="grid">
+<article class="card">
+      <div class="art"><img src="art/engine.png" alt="" width="1600" height="1000" loading="lazy"></div>
+      <div class="info"><div class="project-date"><span class="zh" lang="zh-CN">2026.08 至今</span><span class="en" lang="en">Aug 2026 – present</span></div>
+        <h3><button type="button" data-open="engine"><span class="zh" lang="zh-CN">事件驱动回测引擎</span><span class="en" lang="en">Backtesting engine</span><svg aria-hidden="true"><use href="#plus"/></svg></button></h3>
+        <p><span class="zh" lang="zh-CN">用 Python 事件队列串起行情、信号、订单和成交。收盘后发出的信号，等到下个交易日开盘再模拟执行。</span><span class="en" lang="en">A Python event queue connects prices, signals, orders and fills. A signal at the close trades at the next session’s open.</span></p>
+      </div>
+    </article>
+<article class="card">
+      <div class="art"><img src="art/market.png" alt="" width="1600" height="1000" loading="lazy"></div>
+      <div class="info"><div class="project-date"><span class="zh" lang="zh-CN">2025.10 – 2026.08</span><span class="en" lang="en">Oct 2025 – Aug 2026</span></div>
+        <h3><button type="button" data-open="case-skins"><span class="zh" lang="zh-CN">CS2 饰品数据管道</span><span class="en" lang="en">CS2 market data</span><svg aria-hidden="true"><use href="#plus"/></svg></button></h3>
+        <p><span class="zh" lang="zh-CN">把 SteamDT 约三年的饰品价格清洗后写入 PostgreSQL，按品类比较走势，在 Streamlit 里回看历史行情。</span><span class="en" lang="en">I cleaned about three years of SteamDT prices, stored them in PostgreSQL and built a Streamlit view to compare categories.</span></p>
+      </div>
+    </article>
+<article class="card">
+      <div class="art"><img src="art/football.png" alt="" width="1600" height="1000" loading="lazy"></div>
+      <div class="info"><div class="project-date"><span class="zh" lang="zh-CN">2026.04 – 2026.06</span><span class="en" lang="en">Apr – Jun 2026</span></div>
+        <h3><button type="button" data-open="case-football"><span class="zh" lang="zh-CN">世界杯与阵容默契</span><span class="en" lang="en">World Cup predictions</span><svg aria-hidden="true"><use href="#plus"/></svg></button></h3>
+        <p><span class="zh" lang="zh-CN">用 1990 至 2022 年的世界杯数据建立 Elo 基线，再用 Lasso 检验球员共同效力的经历能解释多少预测误差。</span><span class="en" lang="en">I used World Cup data from 1990 to 2022 to test whether shared club experience can explain the errors in an Elo forecast.</span></p>
+      </div>
+    </article>
+<article class="card">
+      <div class="art"><img src="art/risk.png" alt="" width="1600" height="1000" loading="lazy"></div>
+      <div class="info"><div class="project-date"><span class="zh" lang="zh-CN">2026.07 至今</span><span class="en" lang="en">Jul 2026 – present</span></div>
+        <h3><button type="button" data-open="risk"><span class="zh" lang="zh-CN">ETF 组合风险与优化</span><span class="en" lang="en">ETF portfolio risk</span><svg aria-hidden="true"><use href="#plus"/></svg></button></h3>
+        <p><span class="zh" lang="zh-CN">用 PCA 找出纳指、半导体与黄金 ETF 的共同风险，再加入持仓和换手限制，比较最小方差组合的权重变化。</span><span class="en" lang="en">I used PCA to find shared risks across three ETFs, then tested how weight and turnover limits change a minimum-variance portfolio.</span></p>
+      </div>
+    </article>
+</div>
+<section class="wip" id="working" aria-labelledby="wip-title">
+  <h3 id="wip-title" lang="en"><span aria-hidden="true" class="blink-light"></span>Working on...</h3>
+  <div class="worklist">
+  <button type="button" data-open="motif"><strong><span class="zh" lang="zh-CN">MBTI · 四小节的伴奏</span><span class="en" lang="en">MBTI · Four bars of music</span></strong><span class="q"><span class="zh" lang="zh-CN">把所有旋律都移到 C，再把根音和调式单独交给模型，能省下多少重复的学习？</span><span class="en" lang="en">If I transpose everything to C, can I teach a model the root and mode separately?</span></span><svg aria-hidden="true"><use href="#plus"/></svg></button>
+  <button type="button" data-open="deck-study"><strong><span class="zh" lang="zh-CN">让 Agent 接着做 Keynote</span><span class="en" lang="en">Handing a Keynote deck to an agent</span></strong><span class="q"><span class="zh" lang="zh-CN">我先给两页排好版，剩下的交给 Agent。算上最后自己改的时间，能比从头做得快吗？</span><span class="en" lang="en">If I lay out the first two slides myself, does that save time once I count all the edits?</span></span><svg aria-hidden="true"><use href="#plus"/></svg></button>
+  <button type="button" data-open="agent"><strong><span class="zh" lang="zh-CN">研究型 Agent 的复核实验</span><span class="en" lang="en">A second pass for research agents</span></strong><span class="q"><span class="zh" lang="zh-CN">十万枚 token 只用了一半。再花五万，能让报告少几个错误，还是只会多出两页？</span><span class="en" lang="en">With half the token budget left, will another pass catch mistakes or just add two pages?</span></span><svg aria-hidden="true"><use href="#plus"/></svg></button>
+  </div>
+</section>
+    <div class="pj-columns">
+      <div class="pj-left">
+        <h3 class="pj-heading"><svg aria-hidden="true"><use href="#folder"/></svg><span class="zh" lang="zh-CN">工具与实验</span><span class="en" lang="en">Things I built</span></h3>
+        <div class="pj-tools">
+          <button type="button" data-open="midi">
+            <img src="art/midi.png" alt="" width="80" height="60" loading="lazy"><span><strong><span class="zh" lang="zh-CN">MIDI to C · MBTI</span><span class="en" lang="en">MIDI to C · MBTI</span></strong><span class="pj-description"><span class="zh" lang="zh-CN">把我扒下来的几小节伴奏都移到 C。</span><span class="en" lang="en">Hear those four bars in the same key.</span></span></span><svg aria-hidden="true"><use href="#plus"/></svg>
+          </button>
+          <button type="button" data-open="study">
+            <img src="art/study.png" alt="" width="80" height="60" loading="lazy"><span><strong><span class="zh" lang="zh-CN">知序 · Python 复习助手</span><span class="en" lang="en">Python Review Helper</span></strong><span class="pj-description"><span class="zh" lang="zh-CN">昨天做错的那道题，今天再来。</span><span class="en" lang="en">Another go at yesterday’s wrong answer.</span></span></span><svg aria-hidden="true"><use href="#plus"/></svg>
+          </button>
+<button type="button" data-open="case-factor"><img src="art/factor.png" alt="" width="80" height="60" loading="lazy"><span><strong><span class="zh" lang="zh-CN">50 只股票，七轮实验</span><span class="en" lang="en">50 stocks, seven attempts</span></strong><span class="pj-description"><span class="zh" lang="zh-CN">用小公司的收益率，预测大公司的涨跌。</span><span class="en" lang="en">Forecasting large-cap returns from smaller companies.</span></span></span><svg aria-hidden="true"><use href="#plus"/></svg></button>
+</div>
+        <div class="pj-lessons">
+          <div class="pj-book-intro">
+            <svg class="pj-book" viewBox="0 0 46 54" shape-rendering="crispEdges" aria-hidden="true"><path fill="#18243d" d="M8 1h35v50h-2v2H5v-2H3V5h2V3h3z"/><path fill="#ffc252" d="M9 3h32v39H8v1H5V5h4z"/><path fill="#fff6ba" d="M9 3h32v2H9z"/><path fill="#db8035" d="M5 5h6v37H5z"/><path fill="#ffe081" d="M8 4h2v38H8z"/><path fill="#18243d" d="M11 3h2v39h-2zM18 12h18v3H18zm0 5h12v2H18zM5 41h36v3H5z"/><path fill="#fffcec" d="M7 44h33v7H7v-1H5v-4h2z"/><path fill="#b1b5be" d="M7 44h33v2H7zm-2 2h2v4H5z"/><path fill="#ca4d43" d="M28 46h6v8h-2v-2h-2v2h-2z"/><path fill="#263568" d="M17 26h4v2h-2v6h2v2h-4zm9-2h3v3h-1v3h-1v3h-1v3h-1v2h-3v-3h1v-3h1v-3h1v-3h1zm4 2h4v10h-4v-2h2v-6h-2z"/></svg>
+            <div>
+              <h3><a href="https://github.com/petergrammy/Data-Structure-Made-Easy-in-python-/tree/main/python_data_structures" target="_blank" rel="noopener"><span class="zh" lang="zh-CN">用 Python 学数据结构</span><span class="en" lang="en">Data Structures in Python</span><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M3 2h11v11h-2V5h-1v2H9v2H7v2H5v2H3v1H1v-2h1v-2h2V8h2V6h2V4H3z"/></svg></a></h3>
+              <p><span class="zh" lang="zh-CN">12 章 · 26 本 Jupyter 笔记</span><span class="en" lang="en">12 chapters · 26 Jupyter notebooks</span></p>
+            </div>
+          </div>
+          <p><span class="zh" lang="zh-CN">我的复习办法是先徒手写一遍，再翻出 Python 自带的工具做一遍。你可以从迷宫那题开始。</span><span class="en" lang="en">I try it once from scratch, then again with Python’s standard library. Start with the maze.</span></p>
+          <div class="pj-quick-links">
+            <a href="https://github.com/petergrammy/Data-Structure-Made-Easy-in-python-/blob/main/python_data_structures/10_graphs/ex2_maze.ipynb" target="_blank" rel="noopener"><span class="zh" lang="zh-CN">迷宫最短路</span><span class="en" lang="en">The maze</span><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M3 2h11v11h-2V5h-1v2H9v2H7v2H5v2H3v1H1v-2h1v-2h2V8h2V6h2V4H3z"/></svg></a>
+            <a href="https://github.com/petergrammy/Data-Structure-Made-Easy-in-python-/tree/main/python_data_structures/13_practice_problems/final_review" target="_blank" rel="noopener"><span class="zh" lang="zh-CN">期末每日五题</span><span class="en" lang="en">Five a day</span><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M3 2h11v11h-2V5h-1v2H9v2H7v2H5v2H3v1H1v-2h1v-2h2V8h2V6h2V4H3z"/></svg></a>
+          </div>
+          <details class="pj-toc">
+            <summary><span class="zh" lang="zh-CN">章节目录</span><span class="en" lang="en">All chapters</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+            <ol>
+              <li><a href="https://github.com/petergrammy/Data-Structure-Made-Easy-in-python-/tree/main/python_data_structures/01_big_o" target="_blank" rel="noopener"><b>01</b><span class="zh" lang="zh-CN">复杂度</span><span class="en" lang="en">Big O</span></a></li>
+              <li><a href="https://github.com/petergrammy/Data-Structure-Made-Easy-in-python-/tree/main/python_data_structures/02_python_collections" target="_blank" rel="noopener"><b>02</b><span class="zh" lang="zh-CN">Python 容器</span><span class="en" lang="en">Collections</span></a></li>
+              <li><a href="https://github.com/petergrammy/Data-Structure-Made-Easy-in-python-/tree/main/python_data_structures/03_arrays_lists" target="_blank" rel="noopener"><b>03</b><span class="zh" lang="zh-CN">数组与列表</span><span class="en" lang="en">Arrays & lists</span></a></li>
+              <li><a href="https://github.com/petergrammy/Data-Structure-Made-Easy-in-python-/tree/main/python_data_structures/04_linked_list" target="_blank" rel="noopener"><b>04</b><span class="zh" lang="zh-CN">链表</span><span class="en" lang="en">Linked lists</span></a></li>
+              <li><a href="https://github.com/petergrammy/Data-Structure-Made-Easy-in-python-/tree/main/python_data_structures/05_stack_queue_deque" target="_blank" rel="noopener"><b>05</b><span class="zh" lang="zh-CN">栈与队列</span><span class="en" lang="en">Stacks & queues</span></a></li>
+              <li><a href="https://github.com/petergrammy/Data-Structure-Made-Easy-in-python-/tree/main/python_data_structures/06_hashing_hash_tables" target="_blank" rel="noopener"><b>06</b><span class="zh" lang="zh-CN">哈希表</span><span class="en" lang="en">Hash tables</span></a></li>
+              <li><a href="https://github.com/petergrammy/Data-Structure-Made-Easy-in-python-/tree/main/python_data_structures/07_recursion" target="_blank" rel="noopener"><b>07</b><span class="zh" lang="zh-CN">递归</span><span class="en" lang="en">Recursion</span></a></li>
+              <li><a href="https://github.com/petergrammy/Data-Structure-Made-Easy-in-python-/tree/main/python_data_structures/08_trees" target="_blank" rel="noopener"><b>08</b><span class="zh" lang="zh-CN">树</span><span class="en" lang="en">Trees</span></a></li>
+              <li><a href="https://github.com/petergrammy/Data-Structure-Made-Easy-in-python-/tree/main/python_data_structures/09_heaps_priority_queue" target="_blank" rel="noopener"><b>09</b><span class="zh" lang="zh-CN">堆与优先队列</span><span class="en" lang="en">Heaps</span></a></li>
+              <li><a href="https://github.com/petergrammy/Data-Structure-Made-Easy-in-python-/tree/main/python_data_structures/10_graphs" target="_blank" rel="noopener"><b>10</b><span class="zh" lang="zh-CN">图</span><span class="en" lang="en">Graphs</span></a></li>
+              <li><a href="https://github.com/petergrammy/Data-Structure-Made-Easy-in-python-/tree/main/python_data_structures/11_sorting_searching" target="_blank" rel="noopener"><b>11</b><span class="zh" lang="zh-CN">排序与查找</span><span class="en" lang="en">Sorting & search</span></a></li>
+              <li><a href="https://github.com/petergrammy/Data-Structure-Made-Easy-in-python-/tree/main/python_data_structures/12_dynamic_programming" target="_blank" rel="noopener"><b>12</b><span class="zh" lang="zh-CN">动态规划</span><span class="en" lang="en">Dynamic programming</span></a></li>
+            </ol>
+          </details>
+        </div>
+      </div>
+      <div class="pj-contrib">
+        <h3 class="pj-heading"><svg aria-hidden="true"><use href="#gh"/></svg><span class="zh" lang="zh-CN">开源贡献</span><span class="en" lang="en">Open source</span></h3>
+        <ul class="pj-prs">
+          <li><a href="https://github.com/PakAndrey/QuantGANforRisk/pull/1" target="_blank" rel="noopener"><strong>PakAndrey/QuantGANforRisk</strong> <span class="pj-num">#1</span></a></li>
+          <li><a href="https://github.com/datawhalechina/hello-agents/pull/1056" target="_blank" rel="noopener"><strong>datawhalechina/hello-agents</strong> <span class="pj-num">#1056</span></a></li>
+          <li><a href="https://github.com/josephmisiti/awesome-machine-learning/pull/1475" target="_blank" rel="noopener"><strong>josephmisiti/awesome-machine-learning</strong> <span class="pj-num">#1475</span></a></li>
+          <li><a href="https://github.com/janhq/jan/pull/9728" target="_blank" rel="noopener"><strong>janhq/jan</strong> <span class="pj-num">#9728</span></a></li>
+          <li><a href="https://github.com/huggingface/chat-ui/pull/2784" target="_blank" rel="noopener"><strong>huggingface/chat-ui</strong> <span class="pj-num">#2784</span></a></li>
+          <li><a href="https://github.com/datawhalechina/hello-agents/pull/1059" target="_blank" rel="noopener"><strong>datawhalechina/hello-agents</strong> <span class="pj-num">#1059</span></a></li>
+          <li><a href="https://github.com/walter201230/Python/pull/325" target="_blank" rel="noopener"><strong>walter201230/Python</strong> <span class="pj-num">#325</span></a></li>
+          <li><a href="https://github.com/walter201230/Python/pull/324" target="_blank" rel="noopener"><strong>walter201230/Python</strong> <span class="pj-num">#324</span></a></li>
+          <li><a href="https://github.com/duoergun0729/nlp/pull/12" target="_blank" rel="noopener"><strong>duoergun0729/nlp</strong> <span class="pj-num">#12</span></a></li>
+        </ul>
+      </div>
+    </div>
+</section>
+<template id="case-skins"><div class="prose pj-case"><div class="pretitle"><span class="zh" lang="zh-CN">2025.10 – 2026.08</span><span class="en" lang="en">Oct 2025 – Aug 2026</span></div>
+    <h2 id="detail-title"><span class="zh" lang="zh-CN">CS2 饰品市场数据管道</span><span class="en" lang="en">CS2 skin market data pipeline</span></h2>
+    <p><span class="zh" lang="zh-CN">为了比较玩家自用的皮肤和被炒热的饰品，我用 Playwright 和 BeautifulSoup 采集了 SteamDT 约三年的历史价格。采集时限制频率，失败后重试，再用 pandas 统一日期、价格和品类。</span><span class="en" lang="en">To compare skins bought for play with the ones drawing speculators, I collected about three years of SteamDT prices using Playwright and BeautifulSoup. I rate-limited requests, retried failed ones and standardized dates, prices and categories with pandas.</span></p>
+<p><span class="zh" lang="zh-CN">同一件饰品、同一天，只留一条记录。我用 SQLAlchemy 和 psycopg 批量写入 PostgreSQL，遇到重复键就更新。这样可以修正往日的报价，也能放心地重跑整批数据。</span><span class="en" lang="en">Each item and date form a unique key. I used SQLAlchemy and psycopg to batch inserts into PostgreSQL, updating conflicting records so a rerun can correct a historical price without duplicating it.</span></p>
+<p><span class="zh" lang="zh-CN">研究时可以从同一个接口读取 Parquet 文件，按品类做横截面比较。画图用 matplotlib，查历史快照用 Streamlit。我还用 EXPLAIN 检查查询计划，看看索引有没有用上。</span><span class="en" lang="en">I exported Parquet files behind a common reader, compared categories with matplotlib and built a Streamlit history viewer. I used EXPLAIN to see whether queries were using their indexes.</span></p>
+<h3 class="experiment"><span class="zh" lang="zh-CN">两副手套，两条曲线</span><span class="en" lang="en">Two pairs of gloves, two curves</span></h3><p><span class="zh" lang="zh-CN">「潘多拉之盒」和「干旱」两副手套价格差得远。想把它们放在一张图上，我当时在演示稿里写了三遍同一个词。</span><span class="en" lang="en">Pandora’s Box and Arid gloves start at wildly different prices. To put them on the same chart, I wrote one word three times in my slides.</span></p>
+<div class="pj-normalize" lang="en">Normalize! Normalize! Normalize!</div>
+    <p><span class="zh" lang="zh-CN">我把两组饰品的指数起点都设成 100。到 2025 年春天，炒作组一度冲到 320 左右，另一组只到了 150 左右。</span><span class="en" lang="en">I set both baskets to 100 at the start. At one peak in spring 2025, the hype index reached roughly 320 while the retail index was around 150.</span></p>
+    <figure class="pj-bars">
+      <figcaption><span class="zh" lang="zh-CN">2025 年春季同一波行情 · 指数约值</span><span class="en" lang="en">Spring 2025 rally · Approximate index levels</span></figcaption>
+      <div><span><span class="zh" lang="zh-CN">起点</span><span class="en" lang="en">Base</span></span><i style="--n:31.25%;--bar:#a7c1eb"></i><b>100</b></div>
+      <div><span><span class="zh" lang="zh-CN">炒作组</span><span class="en" lang="en">Hype</span></span><i style="--n:100%;--bar:#ffb748"></i><b>320</b></div>
+      <div><span><span class="zh" lang="zh-CN">自用组</span><span class="en" lang="en">Retail</span></span><i style="--n:46.875%;--bar:#81daba"></i><b>150</b></div>
+    </figure>
+    <p><span class="zh" lang="zh-CN">后来又盯上了这两条线的差值，给它取名 Gap Indicator。它能提前告诉我市场要跌了吗？有几次两条线几乎是一起往下掉的。光看这张图，没法说它能预警。</span><span class="en" lang="en">Then I started watching the gap between the two indices. I called it the Gap Indicator. Could it warn me about a drop? On several occasions the gap and the market fell almost together. The chart alone can’t establish a lead.</span></p>
+<div class="actions"><a class="btn primary" href="https://github.com/petergrammy/CS2_Market_Observatory" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg><span class="zh" lang="zh-CN">CS2 市场观测站</span><span class="en" lang="en">CS2 Market Observatory</span></a></div>
+    </div></template>
+<template id="case-football"><div class="prose pj-case"><div class="pretitle"><span class="zh" lang="zh-CN">2026.04 – 2026.06</span><span class="en" lang="en">Apr – Jun 2026</span></div>
+    <h2 id="detail-title"><span class="zh" lang="zh-CN">世界杯赛事预测与阵容化学反应建模</span><span class="en" lang="en">World Cup forecasting and team chemistry</span></h2>
+    <p><span class="zh" lang="zh-CN">国家队里，有多少人平时就在同一家俱乐部踢球？为了量化这种默契，我整理了 Transfermarkt 和 Wikipedia 上 1990 至 2022 年的世界杯资料，用共同俱乐部经历、阵容稳定性等信息构建 CRI 指标。</span><span class="en" lang="en">How many players on a national team already play together at their clubs? I combined World Cup records from Transfermarkt and Wikipedia for 1990–2022, then built CRI features for shared club history and squad stability.</span></p>
+<p><span class="zh" lang="zh-CN">我先用 Elo 做预测，再让 Lasso 拟合预测残差，把修正量加回原来的预测。检查特征时，有两个变量的相关系数高达 0.983。用 L1 正则化，我想弄清楚这些阵容指标里究竟有多少独立信息。</span><span class="en" lang="en">I started with Elo, fitted a Lasso model to its residuals and added the correction back on the same scale. Two features had a correlation of about 0.983. L1 regularization helped me investigate which squad features carried additional information.</span></p>
+<h3 class="experiment"><span class="zh" lang="zh-CN">还没开球，怎么就知道能踢七场？</span><span class="en" lang="en">Seven games before kickoff?</span></h3><div class="pj-scoreboard">
+      <span><span class="zh" lang="zh-CN">2022 · 阿根廷首战前</span><span class="en" lang="en">2022 · Before Argentina’s opener</span></span>
+      <strong>2.9615 × 26 ÷ 11 ≈ 7</strong>
+      <span><span class="zh" lang="zh-CN">人均首发次数 × 阵容人数 ÷ 每场首发人数</span><span class="en" lang="en">Starts per player × squad size ÷ starters per match</span></span>
+    </div>
+    <p><span class="zh" lang="zh-CN">先说一个坑。阿根廷一场还没踢，从表里居然就能算出它会踢满七场。v0.1 把整届的出场和首发记录用到了首场比赛里。2022 年的 32 支球队，用上面的算式都能还原出各自的比赛场数。</span><span class="en" lang="en">Here’s the catch. Before Argentina had kicked a ball, the table already knew they’d play seven games. Version 0.1 used starts and appearances from the whole tournament. That calculation recovers the number of games played by every one of the 32 teams in 2022.</span></p>
+    <p class="pj-footnote"><span class="zh" lang="zh-CN">2010 至 2022 年四届回测中，模型在 199 场非平局里猜对了 161 场。由于数据泄漏，这个结果不能代表赛前预测能力。需要按每场开球前能拿到的数据重算。</span><span class="en" lang="en">In four tournaments from 2010 through 2022, the backtest called 161 of 199 decisive matches correctly. Future data leaked into the features, so this doesn’t measure pre-match accuracy. A fair test would rebuild each feature using only data available before kickoff.</span></p>
+    <div class="actions"><a class="btn primary" href="https://github.com/petergrammy/Compound-ELO-Model/tree/main/v0.1" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#gh"/></svg><span class="zh" lang="zh-CN">模型与回测</span><span class="en" lang="en">Model & backtests</span></a><a class="btn" href="https://github.com/petergrammy/Compound-ELO-Model/blob/main/data_process/03_build_squad_relationships.py" target="_blank" rel="noopener"><span class="zh" lang="zh-CN">阵容特征代码</span><span class="en" lang="en">Feature code</span><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M3 2h11v11h-2V5h-1v2H9v2H7v2H5v2H3v1H1v-2h1v-2h2V8h2V6h2V4H3z"/></svg></a></div>
+    </div></template>
+<template id="case-factor">
+  <div class="prose pj-case">
+    <div class="pretitle"><span class="zh" lang="zh-CN">股票收益率 · Kaggle</span><span class="en" lang="en">Stock returns · Kaggle</span></div>
+    <h2 id="detail-title"><span class="zh" lang="zh-CN">试了七版，交了第四版</span><span class="en" lang="en">I tried seven versions and submitted the fourth</span></h2>
+    <p><span class="zh" lang="zh-CN">题目给了 50 家小公司的股票收益率，要我猜大公司的涨跌。最顺手的做法当然是把 50 列往回归里一塞。分数很低。</span><span class="en" lang="en">The task gave me stock returns for 50 small companies and asked which way a big stock would move. My first instinct was to throw all 50 columns into a regression. It scored poorly.</span></p>
+    <p><span class="zh" lang="zh-CN">换个想法。如果一排股票同时涨了，里面有多少条独立的消息？我用 PCA 把它们一起涨跌的部分提取出来，再试着预测大公司的收益率。</span><span class="en" lang="en">If a whole row of stocks goes up at once, how many independent pieces of news is that? I used PCA to pull out what moved together and tried predicting the larger company’s return from those factors.</span></p>
+    <ol class="pj-iterations">
+      <li><span>01</span><div><b>OLS / Ridge</b><div><span class="zh" lang="zh-CN">50 只股票逐只放进回归。</span><span class="en" lang="en">Use each of the 50 stocks directly.</span></div></div></li>
+      <li><span>02</span><div><b>PCA + Ridge</b><div><span class="zh" lang="zh-CN">先提取共同波动，再做回归。</span><span class="en" lang="en">Extract common movements before fitting the regression.</span></div></div></li>
+      <li><span>03</span><div><b>PLS</b><div><span class="zh" lang="zh-CN">提取因子时也考虑目标公司的收益率。</span><span class="en" lang="en">Let the target company’s return guide factor selection.</span></div></div></li>
+      <li class="pj-choice"><span>04</span><div><b>Ensemble</b><em><span class="zh" lang="zh-CN">最终提交</span><span class="en" lang="en">Submitted</span></em><div><span class="zh" lang="zh-CN">三个模型按滚动验证表现分配权重。</span><span class="en" lang="en">Weight all three models by their rolling validation scores.</span></div></div></li>
+      <li><span>05</span><div><b>Weighted sign</b><div><span class="zh" lang="zh-CN">改猜涨跌，波动大的样本给更高权重。</span><span class="en" lang="en">Predict direction directly, giving large moves more weight.</span></div></div></li>
+      <li><span>06</span><div><b>Missing values</b><div><span class="zh" lang="zh-CN">同一天、同行业的数据能填好缺口吗？</span><span class="en" lang="en">Can the rest of the industry fill in a missing value?</span></div></div></li>
+      <li><span>07</span><div><b>Correlation PCA + lag</b><div><span class="zh" lang="zh-CN">试着捕捉哪只股票先动、哪只跟着动。</span><span class="en" lang="en">Look for stocks that move ahead of the rest.</span></div></div></li>
+    </ol>
+    <p><span class="zh" lang="zh-CN">第四版保留了Ridge、PCA 加 Ridge 和 PLS。先把三份收益率预测加权混合，最后才取正负号。后面又折腾了三轮，Kaggle 上得分最高的还是它。</span><span class="en" lang="en">The fourth version kept plain Ridge, Ridge on the principal components, and PLS. I averaged their return predictions with weights from rolling validation, then took the sign. Three experiments later, that was still my best Kaggle submission.</span></p>
+  </div>
+</template>
+
+<section class="container chapter bio" id="about" aria-labelledby="about-title"><div class="moments"><h2 id="about-title"><span class="zh" lang="zh-CN">关于我</span><span class="en" lang="en">A little about me</span></h2><ol><li><time datetime="2024-09">2024.09</time><div><h3><span class="zh" lang="zh-CN">在上海交大读书</span><span class="en" lang="en">Shanghai Jiao Tong University</span></h3><p><span class="zh" lang="zh-CN">安泰经济与管理学院，大数据管理与应用专业，预计 2028 年毕业。</span><span class="en" lang="en">Studying Big Data Management and Application at Antai College of Economics and Management. Expected graduation in 2028.</span></p></div></li><li><time datetime="2025-01">2025.01</time><div><h3><span class="zh" lang="zh-CN">牛津大学寒假访学</span><span class="en" lang="en">Winter at Oxford</span></h3><p><span class="zh" lang="zh-CN">大一寒假，一月到二月。相册里还有我和莎士比亚的合影。</span><span class="en" lang="en">January to February of my first year. There’s a photo of me with Shakespeare in the album.</span></p></div></li><li><time datetime="2025-10">2025.10</time><div><h3><span class="zh" lang="zh-CN">安泰迎新晚会总导演</span><span class="en" lang="en">Directing the welcome show</span></h3><p><span class="zh" lang="zh-CN">那天台上台下，演员和观众加起来有五百多人。</span><span class="en" lang="en">Between the stage and the seats, there were over 500 of us in the room.</span></p></div></li><li><time datetime="2026-12">2026.12</time><div><h3><span class="zh" lang="zh-CN">最近在做的事</span><span class="en" lang="en">What I’m working on</span></h3><p><span class="zh" lang="zh-CN">把一段伴奏扒下来，转成 C 调，再写成一组数。我给它起了个名字，叫 MBTI。</span><span class="en" lang="en">I take four bars of music, transpose them to C, and write them as numbers. I called the project MBTI.</span></p></div></li></ol></div>
+<div class="scrapbook">
+  <div class="pile"><button id="see-photo" type="button" aria-haspopup="dialog" aria-label="放大照片" data-zh="放大照片" data-en="Enlarge photo">
+     <img id="portrait" src="photos/2.jpg" alt="和莎士比亚画像合照" width="1152" height="864" decoding="async"><span class="film-label"><span id="film-caption">我和莎士比亚</span><span id="film-count">01 / 10</span></span>
+  </button></div>
+  <div class="film-controls"><button type="button" id="film-prev" aria-label="上一张" data-zh="上一张" data-en="Previous" >←</button><button id="shuffle-photo" type="button"><span class="zh" lang="zh-CN">随便翻翻</span><span class="en" lang="en">Surprise me</span></button><button type="button" id="film-next" aria-label="下一张" data-zh="下一张" data-en="Next">→</button></div>
+</div></section>
+
+<section class="container chapter journal" id="writing" aria-labelledby="journal-title"><div><h2 id="journal-title"><span class="zh" lang="zh-CN">随笔与诗</span><span class="en" lang="en">Notes & verse</span></h2><blockquote class="epigraph" lang="en">I am the god of words,<br>the devil of peace within,</blockquote><img class="writer-room" src="art/desk.png" loading="lazy" alt="" width="1536" height="1024">
+<button id="room-page" type="button" aria-haspopup="dialog"><span class="zh" lang="zh-CN">“是的，我有一个空间，它总是播放各种音乐……有一大堆书摆在地上，而我坐在这些书的中间神游。”</span><span class="en" lang="en">“Yes, I have a room. There’s always music playing in it … There are books all over the floor, and I sit among them and let my mind wander.”</span><small><span class="zh" lang="zh-CN">2024 年随想，第一页 ↗</span><span class="en" lang="en">2024 journal, page one ↗</span></small></button></div>
+<div class="entries"><div class="notebooks">
+<button class="notebook" type="button" data-notebook="2024" aria-haspopup="dialog">
+  <span class="paper-cut"><img loading="lazy" alt="" src="pages/2024-1.jpg"><span class="stamp">2024</span></span>
+  <span class="book-title"><span class="zh" lang="zh-CN">2024 年随想</span><span class="en" lang="en">2024 journal</span> <span aria-hidden="true">↗</span></span>
+  <small><span class="zh" lang="zh-CN">手稿与文字 · 9 页</span><span class="en" lang="en">Manuscript & text · 9 pages</span></small>
+</button>
+<button class="notebook" type="button" data-notebook="2023" aria-haspopup="dialog">
+  <span class="paper-cut"><img loading="lazy" alt="" src="pages/2023-1.jpg"><span class="stamp">2023</span></span>
+  <span class="book-title"><span class="zh" lang="zh-CN">2023 年随想</span><span class="en" lang="en">2023 journal</span> <span aria-hidden="true">↗</span></span>
+  <small><span class="zh" lang="zh-CN">手稿与文字 · 9 页</span><span class="en" lang="en">Manuscript & text · 9 pages</span></small>
+</button></div><button class="line-entry" type="button" aria-haspopup="dialog" id="left-right"><span class="kind"><span class="zh" lang="zh-CN">谏阁</span><span class="en" lang="en">WeChat</span></span><span class="entry-title"><span class="zh" lang="zh-CN">左派、右派、dialectica</span><span class="en" lang="en">Left, right, dialectica</span></span><svg aria-hidden="true"><use href="#plus"/></svg></button><a class="line-entry" target="_blank" rel="noopener noreferrer" href="https://mp.weixin.qq.com/s/HzOIpLqxssx5y4Ib0X1aYA"><span class="kind"><span class="zh" lang="zh-CN">谏阁</span><span class="en" lang="en">WeChat</span></span><span class="entry-title"><span class="zh" lang="zh-CN">从谢林的学术转向谈起</span><span class="en" lang="en">On Schelling’s intellectual turn</span></span><span class="go-away" aria-hidden="true">↗</span></a><a class="line-entry" target="_blank" rel="noopener noreferrer" href="https://mp.weixin.qq.com/s/etmaVIK-V8MxyHsjuJk-Sg"><span class="kind"><span class="zh" lang="zh-CN">谏阁</span><span class="en" lang="en">WeChat</span></span><span class="entry-title"><span class="zh" lang="zh-CN">解构伪君子——《采薇》背后的伦理学批判</span><span class="en" lang="en">The ethics of Picking Vetch</span></span><span class="go-away" aria-hidden="true">↗</span></a><a class="line-entry" target="_blank" rel="noopener noreferrer" href="https://mp.weixin.qq.com/s/41XxKQ906tPZCPZ2vmUkuw"><span class="kind"><span class="zh" lang="zh-CN">谏阁</span><span class="en" lang="en">WeChat</span></span><span class="entry-title"><span class="zh" lang="zh-CN">“谏阁”发刊词</span><span class="en" lang="en">The first issue of Jiange</span></span><span class="go-away" aria-hidden="true">↗</span></a><button class="line-entry" data-open="cassandra" type="button"><span class="kind"><span class="zh" lang="zh-CN">英文诗</span><span class="en" lang="en">Poem</span></span><span class="entry-title" lang="en">Cassandra Rechained</span><svg aria-hidden="true"><use href="#plus"/></svg></button>
+<button class="line-entry" data-open="words" type="button"><span class="kind"><span class="zh" lang="zh-CN">英文诗</span><span class="en" lang="en">Poem</span></span><span class="entry-title" lang="en">Who Am Love?</span><svg aria-hidden="true"><use href="#plus"/></svg></button>
+<button class="line-entry" data-open="poem" type="button"><span class="kind"><span class="zh" lang="zh-CN">英文诗节选</span><span class="en" lang="en">Excerpt</span></span><span class="entry-title"><span class="zh" lang="zh-CN">神明之上的神明</span><span class="en" lang="en">The god above the gods</span></span><svg aria-hidden="true" class=""><use href="#plus"/></svg></button><details class="misc"><summary><span class="zh" lang="zh-CN">还有几篇笔记</span><span class="en" lang="en">A few more notes</span></summary><div class="entries"><button class="line-entry" data-open="agent" type="button"><span class="kind"><span class="zh" lang="zh-CN">研究想法</span><span class="en" lang="en">Research idea</span></span><span class="entry-title"><span class="zh" lang="zh-CN">如果还剩一半预算，Agent 该做什么？</span><span class="en" lang="en">What should an agent do with half its budget left?</span></span><svg aria-hidden="true" class=""><use href="#plus"/></svg></button><button class="line-entry" data-open="motif" type="button"><span class="kind"><span class="zh" lang="zh-CN">音乐笔记</span><span class="en" lang="en">Music notes</span></span><span class="entry-title"><span class="zh" lang="zh-CN">把四小节搬到 C</span><span class="en" lang="en">Four bars in the key of C</span></span><svg aria-hidden="true" class=""><use href="#plus"/></svg></button><button class="line-entry" data-open="decade" type="button"><span class="kind"><span class="zh" lang="zh-CN">听后感</span><span class="en" lang="en">Listening</span></span><span class="entry-title"><span class="zh" lang="zh-CN">我为什么把烟鬼排在第一</span><span class="en" lang="en">Why The Chainsmokers took my top spot</span></span><svg aria-hidden="true" class=""><use href="#plus"/></svg></button></div></details></div></section>
+
+<template id="deck-study"><div class="prose pj-case"><div class="pretitle"><span class="zh" lang="zh-CN">研究设计 · 进行中</span><span class="en" lang="en">Study design · In progress</span></div>
+    <h2 id="detail-title"><span class="zh" lang="zh-CN">先做两页，会省几分钟？</span><span class="en" lang="en">How much time do two sample slides save?</span></h2>
+    <p><span class="zh" lang="zh-CN">我想试试把一份 Keynote 做到第二页就停下来。标题、字号、图片和注释放在哪里，我已经示范过一遍了。现在让 Agent 接着做。</span><span class="en" lang="en">I want to stop after designing two slides in Keynote. I’ve already shown where the headings, pictures and notes go. Now an agent takes over.</span></p>
+<p><span class="zh" lang="zh-CN">我准备把同一套材料分给几组。一组从空白开始，一组拿到我排好的两页，另一组只看这两页的截图。这样能分清楚，帮上忙的究竟是版式示范，还是可以直接复制的原生对象。</span><span class="en" lang="en">I plan to give different groups the same source material. One starts with a blank deck, one gets my two editable slides, and one gets screenshots. That should separate the value of seeing the design from the value of reusing editable objects.</span></p>
+<p><span class="zh" lang="zh-CN">最后还得亲手改一遍，记下准备示范和返工各花了多久。预实验还在设计中，哪种做法更快，我也想知道。</span><span class="en" lang="en">I’ll edit the results myself and count the time spent on both examples and revisions. I’m designing the pilot now. I’d like to know which approach actually saves time.</span></p>
+
+    </div></template>
+</main>
+<footer class="container"><a class="home" href="#top"><img src="art/cat.svg" alt="" width="29" height="25">Peter</a><span>© 2026</span><a href="https://github.com/petergrammy" target="_blank" rel="noopener"><svg aria-hidden="true" class=""><use href="#gh"/></svg>GitHub</a></footer>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="inside">
+    <button class="close" type="button" aria-label="关闭" data-zh="关闭" data-en="Close" autofocus><svg aria-hidden="true"><use href="#plus"/></svg></button>
+    <div id="panel"></div>
+  </div>
+</dialog>
+<template id="agent"><div class="prose words"><div class="pretitle"><span class="zh" lang="zh-CN">研究想法</span><span class="en" lang="en">Research idea</span></div><h2 id="detail-title"><span class="zh" lang="zh-CN">如果还剩一半预算，Agent 该做什么？</span><span class="en" lang="en">What should an agent do with half its budget left?</span></h2><p><span class="zh" lang="zh-CN">假设我给一个研究型 Agent 十万枚 token，它用到五万就交了报告。现在我有两个选择。直接收下，或者把剩下的一半花在复核上。</span><span class="en" lang="en">Suppose I give a research agent 100,000 tokens and it hands me a report after 50,000. I could accept it, or spend the remaining half on a review.</span></p><p><span class="zh" lang="zh-CN">我想让第二个 Agent 先挑出全文最经不起追问的一句。假如这句话是「方法 A 比方法 B 好」，它得回去看两边分到的计算预算是否一样，挑一个对 A 不利的例子，再跑一次。</span><span class="en" lang="en">I’d ask a second agent to find the sentence least likely to stand up to a challenge. If the claim is that method A beats method B, check whether they got the same compute budget. Then pick a case that puts A at a disadvantage and run it again.</span></p><p><span class="zh" lang="zh-CN">最后把两版报告匿名交给读者，看看哪一版修正了错误，哪一版只多写了两页。要是后者居多，我宁可省下这五万。这个实验还在设计中。</span><span class="en" lang="en">I’d give readers both versions without identifying them. Did the extra work fix a mistake or just add two pages? If it mostly adds pages, I’d keep the other 50,000 tokens. This is an experiment I’m still designing.</span></p></div></template>
+<template id="motif"><div class="prose words"><div class="pretitle"><span class="zh" lang="zh-CN">音乐笔记</span><span class="en" lang="en">Music notes</span></div><h2 id="detail-title"><span class="zh" lang="zh-CN">把四小节搬到 C</span><span class="en" lang="en">Four bars in the key of C</span></h2><p><span class="zh" lang="zh-CN">扒一段伴奏时，我常常只想留住反复出现的那四小节。要是两首歌的调不同，我就先把各自的主音都移到 C，再去看音符之间的距离和节奏。</span><span class="en" lang="en">When I transcribe an accompaniment, I often want just the four bars that keep coming back. If two songs are in different keys, I shift each tonic to C before comparing intervals and rhythm.</span></p><p><span class="zh" lang="zh-CN">可有一个小麻烦。假设每一格只记这个音有没有响，连续四格的 1，既可能是按住一个键，也可能是同一个键弹了两次，中间刚好没有空隙。</span><span class="en" lang="en">Here’s a small problem. If each cell only records whether a note is sounding, four ones in a row can mean one held note or two consecutive strikes of the same key without a gap.</span></p><p><span class="zh" lang="zh-CN">所以我把起音和延音分开记录。两个声音明明占着同样长的一排格子，现在总算能看出手指什么时候又落了一次。</span><span class="en" lang="en">So I keep attacks and sustained notes in separate layers. They still take up the same length of time, but now I can see when the finger came down a second time.</span></p><p><span class="zh" lang="zh-CN">接下来我想把所有片段转到 C，把根音和调式作为单独的条件，比较模型学同一类伴奏要用多少样本。这个实验还没做完。</span><span class="en" lang="en">Next I want to transpose every fragment to C, pass the root and mode as separate conditions and see how many examples the model needs to learn a pattern. I’m still working on this experiment.</span></p>
+<div class="actions"><button type="button" class="btn primary" data-jump="midi"><svg aria-hidden="true" class=""><use href="#notes"/></svg><span class="zh" lang="zh-CN">看看 MIDI to C</span><span class="en" lang="en">Explore MIDI to C</span></button></div></div></template>
+<template id="decade"><div class="prose words"><div class="pretitle"><span class="zh" lang="zh-CN">听后感</span><span class="en" lang="en">Listening</span></div><h2 id="detail-title"><span class="zh" lang="zh-CN">我为什么把烟鬼排在第一</span><span class="en" lang="en">Why The Chainsmokers took my top spot</span></h2><p><span class="zh" lang="zh-CN">排 2010 年代最喜欢的专辑时，我把 The Chainsmokers 的《Memories…Do Not Open》放在了第一。第二是《The Life of Pablo》，第三是《Blonde》。</span><span class="en" lang="en">On my list of favorite albums of the 2010s, The Chainsmokers’ Memories…Do Not Open comes first. The Life of Pablo comes second, followed by Blonde.</span></p><p><span class="zh" lang="zh-CN">我给自己出的题是，假如只能带一张唱片去向别人解释 2015 到 2018 年的流行音乐，我会带哪张？我想让对方听见那几年 EDM 在流行乐里到底有多无处不在。</span><span class="en" lang="en">The question I set myself was simple. If I could bring one record to explain pop music between 2015 and 2018, which one would I take? I’d want the listener to hear just how much of pop had absorbed EDM.</span></p><p><span class="zh" lang="zh-CN">偏偏那几年我喜欢的许多制作人，发歌都是一首接一首的单曲。真要找一张专辑把那段时间装进去，选择一下少了很多。这就是我会带上它的原因。</span><span class="en" lang="en">A lot of the producers I liked at the time put out one single after another. Once I had to find a whole album that captured those years, the list got much shorter. That’s why I’d take this one.</span></p></div></template>
+<template id="poem"><div class="prose words"><div class="pretitle"><span class="zh" lang="zh-CN">英文诗稿</span><span class="en" lang="en">Poetry</span></div><h2 id="detail-title"><span class="zh" lang="zh-CN">神明之上的神明</span><span class="en" lang="en">The god above the gods</span></h2><p><span class="zh" lang="zh-CN">假如神也需要接受公正的审判，那公正又听谁的？</span><span class="en" lang="en">If a god has to answer to justice, who does justice answer to?</span></p><blockquote lang="en">O! The god above the gods,<br>should there be gods above you?<br>If you fail to be as just,<br>how should the truth be true?</blockquote><p><span class="zh" lang="zh-CN">英文诗草稿节选</span><span class="en" lang="en">An excerpt from a draft in English</span></p></div></template>
+<template id="midi"><div class="prose "><div class="pretitle"><span class="zh" lang="zh-CN">音乐计算</span><span class="en" lang="en">Music computing</span></div><h2 id="detail-title">MIDI to C</h2><p><span class="zh" lang="zh-CN">想把不同歌里的短动机放在一起分析，我做了这个小工具。选好原曲主音，转换后每段都以 C 为主音，音程和节奏保持不变。</span><span class="en" lang="en">I built this tool to compare motifs across different keys. Select the original tonic and each phrase moves to C, keeping its intervals and rhythm.</span></p><p><span class="zh" lang="zh-CN">可以试用内置旋律，也可以选自己的 MIDI。钢琴卷帘窗能预览每个音符的位置，结果可以导出为 JSON 数组或 Python 音符区间。文件由浏览器本地处理。</span><span class="en" lang="en">Try a built-in example or pick your own MIDI file. Preview the notes on a piano roll, then export JSON arrays or Python intervals. The file stays in your browser.</span></p><ul class="tags"><li>Python</li><li>NumPy</li><li>MIDI</li></ul><div class="actions"><a class="btn primary" href="midi-zh.html" data-demo target="_blank" rel="noopener"><svg aria-hidden="true" class=""><use href="#notes"/></svg><span class="zh" lang="zh-CN">试用 MIDI 工具</span><span class="en" lang="en">Try the demo</span></a><a class="btn " href="https://github.com/petergrammy/MBTI" target="_blank" rel="noopener"><svg aria-hidden="true" class=""><use href="#gh"/></svg>GitHub</a></div></div></template>
+<template id="study"><div class="prose "><div class="pretitle"><span class="zh" lang="zh-CN">学习工具</span><span class="en" lang="en">Study tools</span></div><h2 id="detail-title"><span class="zh" lang="zh-CN">知序 · Python 复习助手</span><span class="en" lang="en">Python Review Helper</span></h2><p><span class="zh" lang="zh-CN">复习数据结构时，我想把读题、运行代码和重做错题放到一个地方。第一批六道题围绕栈和队列，可以在本机离线练习。</span><span class="en" lang="en">While revising data structures, I wanted to read a problem, test my solution and retry missed questions in one place. The first six exercises cover stacks and queues and work offline.</span></p><p><span class="zh" lang="zh-CN">SQLite 记录草稿、提交和练习进度。打开可选的 Codex 导师后，它能同时看到正在编辑的草稿和上一次提交的答案。</span><span class="en" lang="en">SQLite records drafts, submissions and progress. An optional Codex tutor can compare the current draft with the last answer submitted.</span></p><ul class="tags"><li>Python</li><li>SQLite</li></ul><div class="actions"><a class="btn primary" href="https://github.com/petergrammy/review-helper" target="_blank" rel="noopener"><svg aria-hidden="true" class=""><use href="#gh"/></svg>GitHub</a></div></div></template>
+<template id="engine"><div class="prose pj-case"><div class="pretitle"><span class="zh" lang="zh-CN">2026.08 至今</span><span class="en" lang="en">Aug 2026 – present</span></div>
+    <h2 id="detail-title"><span class="zh" lang="zh-CN">事件驱动量化回测引擎</span><span class="en" lang="en">Event-driven backtesting engine</span></h2>
+    <p><span class="zh" lang="zh-CN">拿周一收盘才算出来的信号，按周一收盘价买进去，回测就偷看了一眼未来。我的引擎把这笔订单留到下一个交易日，按开盘价模拟成交。</span><span class="en" lang="en">A signal calculated after Monday’s close can’t buy at that closing price. My engine waits until the next trading day and simulates a fill at the open.</span></p>
+<p><span class="zh" lang="zh-CN">我用 Python 写了一个事件队列。行情进来，策略发出信号，组合模块决定买卖数量，最后由执行模块返回成交记录。策略、资金和手续费参数都可以在 YAML 里改。</span><span class="en" lang="en">A Python queue passes each price update to the strategy. A signal goes to the portfolio module for sizing, then to the execution module for a fill. I can change the settings in YAML.</span></p>
+<div class="event-order" lang="en">MarketEvent → SignalEvent → OrderEvent → FillEvent</div><p><span class="zh" lang="zh-CN">输入是多只标的的日线 OHLCV，能看到开盘价，看不到集合竞价的订单簿。我在模拟成交时计入滑点和手续费，分别处理现金不足和行情缺失的情况。</span><span class="en" lang="en">I use daily OHLCV bars for multiple assets. They give me the opening price but no auction order book. The simulation accounts for slippage and fees and handles insufficient cash or missing prices.</span></p>
+<p><span class="zh" lang="zh-CN">我把手续费和滑点写成 pytest 用例，再用能手算的小样本逐笔核对成交时点、现金、持仓和净值。最后看整条净值曲线、最大回撤和换手率。</span><span class="en" lang="en">I test fee and slippage calculations with pytest. On small examples, I reconcile fill times, cash, positions and equity by hand before looking at the full equity curve, maximum drawdown and turnover.</span></p>
+<ul class="tags"><li>Python</li><li>OHLCV</li><li>YAML</li><li>pytest</li></ul>
+    </div></template>
+<template id="risk"><div class="prose pj-case"><div class="pretitle"><span class="zh" lang="zh-CN">2026.07 至今</span><span class="en" lang="en">Jul 2026 – present</span></div>
+    <h2 id="detail-title"><span class="zh" lang="zh-CN">多资产 ETF 组合风险建模与约束优化</span><span class="en" lang="en">Risk and constrained optimization for ETF portfolios</span></h2>
+    <p><span class="zh" lang="zh-CN">买一只纳指 ETF，再买一只 A 股半导体 ETF，究竟分散了多少风险？我把它们和黄金 ETF 的收益率按交易日对齐，先看滚动波动率和相关性，再用主成分分析看这三只基金有多少涨跌来自同一股力量。</span><span class="en" lang="en">How much diversification do I get by adding a mainland Chinese semiconductor ETF to a Nasdaq ETF? I aligned both return series with a gold ETF, measured rolling volatility and correlations, and used PCA to examine shared sources of risk.</span></p>
+<p><span class="zh" lang="zh-CN">我比较了不同时间窗口下各主成分的解释方差和资产载荷，再对样本协方差做收缩估计，观察输入稍微变动时，组合权重会偏到什么程度。</span><span class="en" lang="en">I compared the variance explained by each component and the asset loadings across different windows. I then applied covariance shrinkage and checked how sensitive the weights were to changes in the inputs.</span></p>
+<p><span class="zh" lang="zh-CN">优化的目标是让组合方差尽可能小。所有权重之和为 1，每只基金都有仓位上下限，每次调仓还要控制换手。我也设计了一个波动率阈值，用来决定何时重新计算仓位。</span><span class="en" lang="en">I minimized portfolio variance with weights summing to one, upper and lower bounds for each ETF, and a turnover constraint. I also designed a volatility threshold to decide when to rebalance.</span></p>
+<ul class="tags"><li>PCA</li><li>NumPy</li><li>ETF</li></ul>
+    </div></template>
+<template id="cassandra">
+  <div class="poetry"><div class="pretitle"><span class="zh" lang="zh-CN">英文诗</span><span class="en" lang="en">Poem</span> · Peter</div>
+  <h2 id="detail-title" lang="en">Cassandra Rechained</h2>
+  <div class="poem-body" lang="en">
+    <p><span class="verse-line">Another life, another chance,</span>
+       <span class="verse-line">another love, to be missed.</span>
+       <span class="verse-line">Another dream, another dance,</span>
+       <span class="verse-line">another name, upon my lips.</span></p>
+    <p><span class="verse-line">And when tomorrow comes at last,</span>
+       <span class="verse-line">I'll still be longing for the past.</span>
+       <span class="verse-line">Hence who am I to judge,</span>
+       <span class="verse-line">the unchained Cassandra?</span></p>
+    <p><span class="verse-line">She knew the ending from the start,</span>
+       <span class="verse-line">yet loved as she never knew.</span>
+       <span class="verse-line">What crueler fate could break a heart,</span>
+       <span class="verse-line">than having a dream once true?</span></p>
+    <p><span class="verse-line">Life will be gone, someday,</span>
+       <span class="verse-line">to love is to be chained lonely.</span>
+       <span class="verse-line">What makes a rose meaningful,</span>
+       <span class="verse-line">will make me true always.</span></p>
+    <p><span class="verse-line">A rose is not eternal,</span>
+       <span class="verse-line">nor does it beg the spring to stay.</span>
+       <span class="verse-line">It blooms because it must,</span>
+       <span class="verse-line">and gives its beauty all away.</span></p>
+    <p><span class="verse-line">And if to love is to be lonely,</span>
+       <span class="verse-line">then let me bare this weight of time.</span>
+       <span class="verse-line">For all that fades was once worth holding,</span>
+       <span class="verse-line">and all I've loved was once called mine.</span></p>
+  </div><div class="endmark" aria-hidden="true"><svg><use href="#spark"/></svg></div></div>
+</template>
+<template id="words">
+  <div class="poetry"><div class="pretitle"><span class="zh" lang="zh-CN">英文诗</span><span class="en" lang="en">Poem</span></div>
+  <h2 id="detail-title" lang="en">Who Am Love?</h2>
+  <div class="poem-body" lang="en">
+      <p><span class="verse-line">and then thou shault know</span>
+         <span class="verse-line">I am the god of words,</span>
+         <span class="verse-line">the begin of the songs</span>
+         <span class="verse-line">that have led to tears,</span>
+         <span class="verse-line">the tears thou shall weep</span>
+         <span class="verse-line">for the long lost dear's.</span></p>
+      <p><span class="verse-line">savour thy youth before</span>
+         <span class="verse-line">death come with bad news,</span>
+         <span class="verse-line">how many nights hast thou mispend,</span>
+         <span class="verse-line">how many time thou'st killed.</span></p>
+      <p><span class="verse-line">the words and the poetry</span>
+         <span class="verse-line">is who I am,</span>
+         <span class="verse-line">the legends and the mistery</span>
+         <span class="verse-line">is why thee blind.</span>
+         <span class="verse-line">everything comes with an end,</span>
+         <span class="verse-line">thou forget, to be remind</span>
+         <span class="verse-line">I attack, to defense</span>
+         <span class="verse-line">a dead society,</span>
+         <span class="verse-line">where the only poem says 'amen'.</span></p>
+      <p><span class="verse-line">I love thee till the very end,</span>
+         <span class="verse-line">time, light, even thy life.</span>
+         <span class="verse-line">the eye can see through</span>
+         <span class="verse-line">every truth I have ever defined,</span>
+         <span class="verse-line">whilst the feeling of love,</span>
+         <span class="verse-line">is what I have never survived.</span>
+         <span class="verse-line">And till then thou shault see,</span>
+         <span class="verse-line">I am the god of words,</span>
+         <span class="verse-line">the devil of peace within,</span>
+         <span class="verse-line">what trapped an almighty lord,</span>
+         <span class="verse-line">and where the nightmares begin.</span></p>
+  </div><div class="endmark" aria-hidden="true"><svg><use href="#spark"/></svg></div></div>
+</template>
+<template id="my-album"><div class="prose record-note words">
+ <div class="pretitle"><span class="zh" lang="zh-CN">我的音乐</span><span class="en" lang="en">My music</span></div><h2 id="detail-title"><span class="zh" lang="zh-CN">我还做过一张专辑。</span><span class="en" lang="en">I made an album once.</span></h2>
+ <a class="my-disc" aria-label="NetEase Music" href="https://music.163.com/album?id=148264068" target="_blank" rel="noopener noreferrer"><span class="disc-case"><span>Peter</span><small>№ 148264068</small></span><span class="big-cd"></span></a>
+ <a class="btn primary" href="https://music.163.com/album?id=148264068" target="_blank" rel="noopener noreferrer"><span class="zh" lang="zh-CN">去网易云音乐听</span><span class="en" lang="en">Listen on NetEase Music</span> ↗</a></div></template>
+<dialog id="viewer" aria-labelledby="viewer-name">
+  <div class="frame-top"><h2 id="viewer-name">Peter</h2><div class="mode" id="mode">
+    <button id="scan" type="button" aria-pressed="true"><span class="zh" lang="zh-CN">手稿</span><span class="en" lang="en">Scan</span></button>
+    <button id="type" type="button" aria-pressed="false"><span class="zh" lang="zh-CN">文字</span><span class="en" lang="en">Text</span></button>
+  </div><button class="xview" type="button" aria-label="关闭" data-zh="关闭" data-en="Close" autofocus>×</button></div>
+  <div id="read-space" tabindex="0"><button type="button" id="zoom-image" aria-pressed="false" aria-label="放大或缩小图片" data-zh="放大或缩小图片" data-en="Zoom in or out"><img id="folio" alt=""></button><div lang="zh-CN" id="transcript" hidden></div></div>
+  <div class="frame-bottom"><button type="button" id="page-prev" aria-label="上一页" data-zh="上一页" data-en="Previous" >←</button><input type="range" step="1" min="1" max="9" id="leaf" aria-label="页码" data-zh="页码" data-en="Page"><span id="count" aria-live="polite"></span><button type="button" id="page-next" aria-label="下一页" data-zh="下一页" data-en="Next">→</button></div>
+</dialog>
+</body>
+</html>

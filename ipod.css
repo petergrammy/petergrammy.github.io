@@ -1,0 +1,158 @@
+/* Peter’s iPod — stepped casing, reflective bezel and a backlit LCD. */
+#peter-ipod {
+  --shell:#fffcf0;
+  --edge:#172741;
+  --trim:#8496ad;
+  --lake:#22649b;
+  --corners:polygon(12px 0,calc(100% - 12px) 0,calc(100% - 12px) 3px,calc(100% - 6px) 3px,calc(100% - 6px) 6px,calc(100% - 3px) 6px,calc(100% - 3px) 12px,100% 12px,100% calc(100% - 12px),calc(100% - 3px) calc(100% - 12px),calc(100% - 3px) calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) calc(100% - 3px),calc(100% - 12px) calc(100% - 3px),calc(100% - 12px) 100%,12px 100%,12px calc(100% - 3px),6px calc(100% - 3px),6px calc(100% - 6px),3px calc(100% - 6px),3px calc(100% - 12px),0 calc(100% - 12px),0 12px,3px 12px,3px 6px,6px 6px,6px 3px,12px 3px);
+  position:fixed;
+  z-index:36;
+  right:max(22px,env(safe-area-inset-right));
+  bottom:calc(24px + env(safe-area-inset-bottom));
+  color:var(--edge);
+  font:600 12px/1.2 "DM Sans","PingFang SC","Microsoft YaHei",sans-serif;
+  filter:drop-shadow(0 3px var(--edge)) drop-shadow(4px 6px 0 #17274135);
+  font-variant-numeric:tabular-nums;
+  text-align:left;
+  -webkit-user-select:none;
+  user-select:none;
+}
+#peter-ipod [hidden]{display:none!important}
+#peter-ipod :is(button,a,input):focus-visible{outline:2px solid #6052ba;outline-offset:-2px}
+#peter-ipod button{color:inherit;display:grid;place-items:center;min-width:0}
+#peter-ipod button:disabled{opacity:.45;cursor:default}
+#peter-ipod svg{width:16px;height:16px}
+#peter-ipod .pod-case {
+  isolation:isolate;
+  background:var(--edge);
+  clip-path:var(--corners);
+  position:relative;
+}
+#peter-ipod .pod-case:before,#peter-ipod .pod-case:after {
+  position:absolute;content:"";z-index:-1;clip-path:var(--corners)
+}
+#peter-ipod .pod-case:before{inset:3px;background:linear-gradient(145deg,#fff 0 30%,#d7e0e4 30% 69%,#92a2b9 69%)}
+#peter-ipod .pod-case:after {
+  inset:5px 6px 8px 5px;
+  background:linear-gradient(122deg,#fffdf5 0 38%,var(--shell) 38% 55%,#f9f4e5 55% 91%,#eee8d9 91%);
+}
+#pod-body{width:190px;padding:13px 12px 10px;max-height:calc(100vh - 48px);max-height:calc(100dvh - 48px - env(safe-area-inset-bottom));max-width:calc(100vw - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#peter-ipod[data-menu=true] #pod-body {width:268px}
+#peter-ipod .pod-lcd {
+  border:2px solid var(--edge);
+  box-shadow:0 -2px 0 var(--trim),0 2px #fff;
+  border-radius:4px;
+  background:linear-gradient(126deg,#f1fcff 0 62%,#ddf3ff 62%);
+  overflow:hidden;
+}
+#peter-ipod .pod-top {
+  display:flex;align-items:center;gap:6px;height:25px;
+  padding-left:7px;border-bottom:2px solid var(--edge);
+  background:linear-gradient(#d6f7ff 0 2px,#a6e2ff 2px 52%,#87d1fb 52%);
+}
+#peter-ipod .pod-top b{flex:1;text-align:center;white-space:nowrap;font:400 18px/1 var(--pixel);letter-spacing:.15px}
+#peter-ipod .pod-led{display:flex;align-items:center;gap:1px;height:12px}
+#peter-ipod .pod-led i{height:3px;width:2px;background:var(--edge)}
+#peter-ipod .pod-led i:nth-child(2){height:7px;animation-delay:-.15s!important}
+#peter-ipod .pod-led i:nth-child(3){height:11px;animation-delay:-.5s!important}
+#peter-ipod .pod-led i:nth-child(4){height:8px;animation-delay:-.65s!important}
+#peter-ipod .pod-led i:nth-child(5){height:5px;animation-delay:-.36s!important}
+#peter-ipod[data-playing=true] .pod-led i{animation:pod-wave .6s steps(4) infinite alternate}
+@keyframes pod-wave{from{transform:scaleY(.33)}to{transform:scaleY(1.25)}}
+#peter-ipod .pod-battery{position:relative;width:16px;height:10px;border:2px solid var(--edge);background:repeating-linear-gradient(90deg,#67d79b 0 3px,#effff3 3px 4px)}
+#peter-ipod .pod-battery:after{content:"";position:absolute;background:var(--edge);width:2px;height:4px;top:1px;right:-4px}
+#peter-ipod .pod-fold{height:25px;width:25px;border-left:1px solid #17274144}
+#peter-ipod .pod-fold:hover{background:#ffda78}
+#peter-ipod .pod-card{display:grid;align-items:center;gap:7px;grid-template-columns:54px minmax(0,1fr);padding:8px 7px 3px}
+#peter-ipod .pod-cover {width:54px;height:54px;position:relative;border:1px solid var(--edge);display:grid;place-items:center;box-shadow:1px 2px #7992a5;background:repeating-linear-gradient(45deg,#ffdc89 0 8px,#ffd066 8px 16px)}
+#peter-ipod .pod-cover svg{width:25px;height:25px}
+#peter-ipod .pod-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#peter-ipod .pod-title,#peter-ipod .pod-artist{overflow:hidden;white-space:nowrap}
+#peter-ipod .pod-title span,#peter-ipod .pod-artist span{display:block;width:max-content;max-width:none}
+#peter-ipod .pod-title{font-weight:850;font-size:13px;line-height:1.35}
+#peter-ipod .pod-artist{font-weight:650;font-size:11.5px;line-height:1.4;color:#425673;margin:1px 0 4px}
+#peter-ipod .pod-marquee{animation:pod-marquee var(--marquee-t) linear 1.2s infinite alternate}
+@keyframes pod-marquee {0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--marquee-x))}}
+#peter-ipod .pod-state{display:flex;align-items:center;gap:4px;font-size:10.5px;color:#1e5482;font-weight:750}
+#peter-ipod .pod-state:before{content:"";width:6px;height:6px;background:#ffa81a;border:1px solid #9f6714}
+#peter-ipod[data-playing=true] .pod-state:before{background:#55ce87;border-color:#1d8453}
+#peter-ipod .pod-timeline{padding:0 8px 5px}
+#peter-ipod .pod-stats{display:flex;justify-content:space-between;margin-top:-2px;line-height:1.15;font-weight:700;font-size:10px}
+#peter-ipod .pod-number{color:#415e79}
+#peter-ipod .pod-volume{padding-inline:1px;display:grid;grid-template-columns:25px 1fr 32px;align-items:center;gap:3px;margin:1px auto 0;max-width:176px}
+#peter-ipod .pod-mute{height:26px}
+#peter-ipod .pod-mute:hover{color:var(--lake)}
+#peter-ipod .pod-pct{font-size:11px;font-weight:800;text-align:center}
+#peter-ipod input[type=range]{
+  -webkit-appearance:none;appearance:none;cursor:pointer;touch-action:none;
+  width:100%;min-width:0;margin:0;display:block;height:21px;
+  background:linear-gradient(to right,var(--bar,#3094dc) 0 var(--fill,0%),#c2d4e4 var(--fill,0%)) center/100% 6px no-repeat;
+}
+#peter-ipod input[type=range]:disabled{cursor:default}
+#peter-ipod .pod-level{--bar:#293f60}
+#peter-ipod input[type=range]::-webkit-slider-thumb{appearance:none;width:9px;height:12px;border:2px solid var(--edge);border-radius:1px;background:#ffd262}
+#peter-ipod input[type=range]::-moz-range-thumb{box-sizing:border-box;width:9px;height:12px;border:2px solid var(--edge);border-radius:1px;background:#ffd262}
+#peter-ipod .pod-dial{
+  --polygon:polygon(35% 0,65% 0,65% 3%,75% 3%,75% 7%,82% 7%,82% 12%,88% 12%,88% 18%,93% 18%,93% 25%,97% 25%,97% 35%,100% 35%,100% 65%,97% 65%,97% 75%,93% 75%,93% 82%,88% 82%,88% 88%,82% 88%,82% 93%,75% 93%,75% 97%,65% 97%,65% 100%,35% 100%,35% 97%,25% 97%,25% 93%,18% 93%,18% 88%,12% 88%,12% 82%,7% 82%,7% 75%,3% 75%,3% 65%,0 65%,0 35%,3% 35%,3% 25%,7% 25%,7% 18%,12% 18%,12% 12%,18% 12%,18% 7%,25% 7%,25% 3%,35% 3%);
+  position:relative;isolation:isolate;
+  width:118px;height:118px;margin:10px auto 1px;
+  border-radius:50%;background:#50627f;touch-action:none;
+  clip-path:var(--polygon);
+}
+#peter-ipod .pod-dial:before,#peter-ipod .pod-dial:after{content:"";position:absolute;z-index:-1;inset:2px;clip-path:var(--polygon)}
+#peter-ipod .pod-dial:before{background:linear-gradient(157deg,#a1b0c4 0 43%,#c3cfdb 43% 65%,#fff 65%)}
+#peter-ipod .pod-dial:after{inset:5px 3px 3px;background:linear-gradient(137deg,#e6edf2 0 24%,#eff3f6 24% 50%,#e1e8ee 50% 71%,#d9e0e8 71%)}
+#peter-ipod .pod-dial button {position:absolute;font-weight:900;touch-action:none;border-radius:50%;color:#2a405e}
+#peter-ipod .pod-dial button:is(:hover,:focus-visible):enabled{background-color:#bbd9ec;color:#143156}
+#peter-ipod .pod-dial button:active:enabled svg{transform:translateY(2px)}
+#peter-ipod .pod-prev {left:1px;top:37px;width:37px;height:44px}
+#peter-ipod .pod-prev svg{scale:-1 1}
+#peter-ipod .pod-next {right:1px;top:37px;width:37px;height:44px}
+#peter-ipod .pod-menu {top:2px;left:29px;width:60px;height:36px;font-size:10px;letter-spacing:.6px}
+#peter-ipod .pod-shuffle {bottom:2px;left:34px;width:50px;height:36px}
+#peter-ipod .pod-shuffle[aria-pressed=true]{color:#1d6290}
+#peter-ipod .pod-dial .pod-play {
+  width:44px;height:44px;left:37px;top:37px;
+  border:2px solid var(--edge);background:#ffcf5e;color:var(--edge);
+  box-shadow:inset 0 3px #fff2b0,inset 0 -3px #eaa142,0 2px var(--edge);
+}
+#peter-ipod .pod-dial .pod-play:hover:enabled{background:#ffdd80}
+#peter-ipod .pod-dial .pod-play:active{margin-top:2px;box-shadow:inset 0 -2px #eba039}
+#peter-ipod .pod-play svg{width:20px;height:20px}
+#peter-ipod[data-state=blocked] .pod-play svg{animation:pod-invite 1.4s steps(3) 4 alternate}
+@keyframes pod-invite{0%{opacity:.5}100%{opacity:1}}
+#peter-ipod .pod-mini {width:76px;height:48px;display:flex;padding:5px 4px 7px}
+#peter-ipod .pod-mini button{width:34px;height:36px;border-radius:7px}
+#peter-ipod .pod-mini button:hover{background:#c6e9ff}
+#peter-ipod .pod-mini .pod-quick{background:#ffcf5e;border:1.5px solid var(--edge);border-radius:50%;box-shadow:inset 0 -2px #eba039;width:29px;height:29px;align-self:center;margin:0 3px 0 1px}
+#peter-ipod .pod-mini .pod-quick svg{width:14px;height:14px}
+#peter-ipod .pod-expand svg{width:20px;height:20px}
+#peter-ipod .pod-songs{position:relative;overflow-y:auto;overscroll-behavior:contain;max-height:min(200px,calc(100dvh - 392px));min-height:105px;scrollbar-width:thin;border-block:1px solid #8ea8c2;background:#f4fbff}
+#peter-ipod .pod-songs button{display:grid;grid-template-columns:21px 1fr 32px;gap:4px;padding:6px;width:100%;text-align:left;align-items:center;border-bottom:1px solid #dbe6ec}
+#peter-ipod .pod-songs button span {width:100%;overflow:hidden}
+#peter-ipod .pod-songs strong,#peter-ipod .pod-songs small{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#peter-ipod .pod-songs strong{font-size:12px}
+#peter-ipod .pod-songs small,#peter-ipod .pod-songs time{font-size:11px;line-height:1.55;font-weight:550}
+#peter-ipod .pod-songs button[aria-current=true]{background:#27689c;color:white}
+#peter-ipod .pod-songs button:hover{background:#ffe596;color:var(--edge)}
+#peter-ipod :is(.pod-sources,.pod-recovery){display:flex;flex-wrap:wrap;justify-content:space-evenly;color:#21517d;font-weight:750;font-size:11px}
+#peter-ipod :is(.pod-sources,.pod-recovery)>*{display:grid;place-items:center;min-height:29px;padding:0 3px}
+#peter-ipod :is(.pod-sources,.pod-recovery)>*:hover{text-decoration:underline}
+#peter-ipod .pod-recovery{border-top:1px solid #acc3d8}
+@media(max-width:1199px),(pointer:coarse){
+  #peter-ipod{right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+  #pod-body{width:210px}
+  #peter-ipod .pod-dial{zoom:1.15}
+  #peter-ipod .pod-volume,#peter-ipod .pod-timeline{zoom:1.08}
+  #peter-ipod .pod-songs button{min-height:45px}
+}
+@media(max-height:560px){
+  #peter-ipod .pod-dial{zoom:.9}
+  #peter-ipod[data-menu=true] :is(.pod-card,.pod-timeline,.pod-volume){display:none}
+  #peter-ipod .pod-songs{max-height:calc(100dvh - 253px)}
+}
+@media(prefers-reduced-motion:reduce){
+  #peter-ipod .pod-marquee,#peter-ipod .pod-led i,#peter-ipod .pod-play svg{animation:none!important}
+  #peter-ipod .pod-title,#peter-ipod .pod-artist{overflow-x:auto;scrollbar-width:none}
+}
+@media print{#peter-ipod{display:none!important}}
