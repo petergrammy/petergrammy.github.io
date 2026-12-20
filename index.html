@@ -25,6 +25,19 @@
     @media (max-width:355px) {
       .intro .btn {padding-inline:.46rem;gap:.3rem;font-size:.875rem}
     }
+    #morning-verse figure {margin:.85rem 0 0;max-width:min(34rem,52vw)}
+    #morning-verse blockquote {margin:0;font:italic clamp(1.075rem,1.54vw,1.45rem)/1.38 Georgia,"Times New Roman",serif;color:#1d304e;text-wrap:pretty}
+    #morning-verse figcaption {margin-top:.45rem;font-size:.88rem;line-height:1.4;font-weight:550;color:#2b4261}
+    #verse-renouncement blockquote {font-size:clamp(1rem,1.4vw,1.35rem)}
+    #morning-verse blockquote span {display:block;padding-left:1.15em;text-indent:-1.15em}
+    #morning-verse a {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.19em;text-decoration-color:#2b426180}
+    #morning-verse a:hover {text-decoration-color:currentColor}
+    @media (max-width:740px) {
+      #morning-verse figure {max-width:100%}
+      #morning-verse blockquote {font-size:clamp(1.02rem,4.55vw,1.25rem)}
+      #verse-renouncement blockquote {font-size:clamp(1rem,4.05vw,1.2rem);line-height:1.43}
+      #morning-verse figcaption {font-size:.82rem}
+    }
   </style>
   <script src="tracks.js" defer></script>
   <script src="journals.js" defer></script>
@@ -66,6 +79,102 @@
 <main><section class="scene" aria-labelledby="hello"><div class="landscape" aria-hidden="true"></div>
 <header class="container header"><a class="logo" href="#top"><img src="art/cat.svg" alt="" width="44" height="38">Peter</a><nav id="main-nav" data-zh="主导航" data-en="Main navigation" aria-label="主导航"><a href="#music"><span class="zh" lang="zh-CN">专辑墙</span><span class="en" lang="en">Albums</span></a><a href="#projects"><span class="zh" lang="zh-CN">项目</span><span class="en" lang="en">Projects</span></a><a href="#about"><span class="zh" lang="zh-CN">关于我</span><span class="en" lang="en">About</span></a><a href="#writing"><span class="zh" lang="zh-CN">随笔与诗</span><span class="en" lang="en">Writing</span></a></nav><div class="utility"><button id="lang" type="button" data-zh="Switch to English" data-en="切换到中文" aria-label="Switch to English"><span class="zh" lang="zh-CN">EN</span><span class="en" lang="en">中文</span></button><button type="button" id="menu" aria-controls="main-nav" aria-expanded="false" data-zh="导航菜单" data-en="Navigation menu" aria-label="导航菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h18v3H3zm0 7h18v3H3zm0 7h18v3H3z"/></svg></button></div></header>
 <div class="container intro"><h1 id="hello">Hi, I'm Peter!<span class="sparkles" aria-hidden="true"><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg></span></h1>
+  <div id="morning-verse" lang="en">
+    <figure id="verse-corinnas-going-maying">
+      <blockquote cite="https://poets.org/poem/corinnas-going-maying">
+        <span>Come, let us go, while we are in our prime,</span>
+        <span>And take the harmless folly of the time!</span>
+      </blockquote>
+      <figcaption>— Robert Herrick, <cite><a href="https://poets.org/poem/corinnas-going-maying" target="_blank" rel="noopener noreferrer">Corinna’s Going a-Maying</a></cite></figcaption>
+    </figure>
+    <figure id="verse-darkness-2" hidden>
+      <blockquote cite="https://poets.org/poem/darkness-2">
+        <span>And feeling your way when paths are crossed:</span>
+        <span>Stop fast and turn three times around</span>
+        <span>And try the logic of the lost.</span>
+      </blockquote>
+      <figcaption>— John Crowe Ransom, <cite><a href="https://poets.org/poem/darkness-2" target="_blank" rel="noopener noreferrer">Darkness</a></cite></figcaption>
+    </figure>
+    <figure id="verse-beauty-and-beauty" hidden>
+      <blockquote cite="https://poets.org/poem/beauty-and-beauty">
+        <span>Where Beauty and Beauty met,</span>
+        <span>　Earth’s still a-tremble there,</span>
+        <span>And winds are scented yet,</span>
+        <span>　And memory-soft the air,</span>
+      </blockquote>
+      <figcaption>— Rupert Brooke, <cite><a href="https://poets.org/poem/beauty-and-beauty" target="_blank" rel="noopener noreferrer">Beauty and Beauty</a></cite></figcaption>
+    </figure>
+    <figure id="verse-self-unseeing" hidden>
+      <blockquote cite="https://poets.org/poem/self-unseeing">
+        <span>Childlike, I danced in a dream;</span>
+        <span>Blessings emblazoned that day;</span>
+        <span>Everything glowed with a gleam;</span>
+        <span>Yet we were looking away!</span>
+      </blockquote>
+      <figcaption>— Thomas Hardy, <cite><a href="https://poets.org/poem/self-unseeing" target="_blank" rel="noopener noreferrer">The Self-Unseeing</a></cite></figcaption>
+    </figure>
+    <figure id="verse-loneliness" hidden>
+      <blockquote cite="https://poets.org/poem/loneliness">
+        <span>High up the migrant birds in showers</span>
+        <span>Shine in the sky,</span>
+        <span>And all the movement of the natural hours</span>
+        <span>Turns into melody.</span>
+      </blockquote>
+      <figcaption>— Trumbull Stickney, <cite><a href="https://poets.org/poem/loneliness" target="_blank" rel="noopener noreferrer">Loneliness</a></cite></figcaption>
+    </figure>
+    <figure id="verse-renouncement" hidden>
+      <blockquote cite="https://poets.org/poem/renouncement">
+        <span>But when sleep comes to close each difficult day,</span>
+        <span>When night gives pause to the long watch I keep,</span>
+        <span>And all my bonds I needs must loose apart,</span>
+        <span>Must doff my will as raiment laid away,—</span>
+        <span>With the first dream that comes with the first sleep</span>
+        <span>I run, I run, I am gathered to thy heart.</span>
+      </blockquote>
+      <figcaption>— Alice Meynell, <cite><a href="https://poets.org/poem/renouncement" target="_blank" rel="noopener noreferrer">Renouncement</a></cite></figcaption>
+    </figure>
+    <figure id="verse-wonder" hidden>
+      <blockquote cite="https://rpo.library.utoronto.ca/content/wonder">
+        <span>The world resembled his eternity,</span>
+        <span>In which my soul did walk;</span>
+        <span>And ev’ry thing that I did see</span>
+        <span>Did with me talk.</span>
+      </blockquote>
+      <figcaption>— Thomas Traherne, <cite><a href="https://rpo.library.utoronto.ca/content/wonder" target="_blank" rel="noopener noreferrer">Wonder</a></cite></figcaption>
+    </figure>
+    <figure id="verse-quoi-bon-dire" hidden>
+      <blockquote cite="https://poets.org/poem/quoi-bon-dire">
+        <span>Seventeen years ago you said</span>
+        <span>Something that sounded like Good-bye;</span>
+        <span>And everybody thinks that you are dead,</span>
+        <span>But I.</span>
+      </blockquote>
+      <figcaption>— Charlotte Mew, <cite><a href="https://poets.org/poem/quoi-bon-dire" target="_blank" rel="noopener noreferrer">À Quoi Bon Dire</a></cite></figcaption>
+    </figure>
+    <figure id="verse-november-night" hidden>
+      <blockquote cite="https://poets.org/poem/november-night">
+        <span>Listen …</span>
+        <span>With faint dry sound,</span>
+        <span>Like steps of passing ghosts,</span>
+        <span>The leaves, frost-crisp’d, break from the trees</span>
+        <span>And fall.</span>
+      </blockquote>
+      <figcaption>— Adelaide Crapsey, <cite><a href="https://poets.org/poem/november-night" target="_blank" rel="noopener noreferrer">November Night</a></cite></figcaption>
+    </figure>
+  </div>
+  <script>
+    (() => {
+      const poems = Array.from(document.querySelectorAll('#morning-verse figure'));
+      if (poems.length < 2) return;
+      const key = 'peter.lastVerse';
+      let last;
+      try { last = sessionStorage.getItem(key); } catch {}
+      const choices = poems.filter(poem => poem.id !== last);
+      const next = choices[Math.floor(Math.random() * choices.length)];
+      for (const poem of poems) poem.hidden = poem !== next;
+      try { sessionStorage.setItem(key, next.id); } catch {}
+    })();
+  </script>
   <div class="actions"><a href="#about" class="btn primary"><svg aria-hidden="true" class="folder"><use href="#folder"/></svg><span class="zh" lang="zh-CN">我是谁？谁是我？</span><span class="en" lang="en">Who am I?</span></a><button type="button" class="btn music" aria-pressed="false" id="play"><svg aria-hidden="true" class=""><use href="#notes"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="play-label"><span class="zh" lang="zh-CN">听首歌</span><span class="en" lang="en">Play a song</span></span></button><span id="music-status" class="sr" role="status"></span></div></div></section>
 
 <section class="record" id="music" aria-labelledby="tune-title">
