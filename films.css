@@ -1,0 +1,119 @@
+/* Poster wall */
+@media(min-width:741px) and (max-width:960px) {
+  .header nav {gap:.98rem;font-size:.93rem}
+  .header {gap:1rem}
+}
+#films {border-top:1px solid #ccd0ca}
+.cinema-head,#cinema-title,.cinema-filters,.cinema-filters button,
+#cinema-pages,.cinema-steps,.cinema-rating {display:flex;align-items:center}
+.cinema-head {justify-content:space-between;flex-wrap:wrap;gap:1.15rem;margin-bottom:1.7rem}
+#cinema-title {gap:.38em}
+#cinema-title svg {width:1.05em;height:auto}
+.cinema-filters {gap:.45rem}
+.cinema-filters button {
+  gap:.44em;min-height:2.65rem;border-radius:.58rem;padding:.34rem .82rem;
+  font-size:.97rem;font-weight:700;white-space:nowrap
+}
+.cinema-filters b {font:400 1.45em/1 var(--pixel);color:#59657a}
+.cinema-filters button:hover {background:#f3efe2}
+.cinema-filters button[aria-pressed=true] {background:var(--ink);color:var(--paper)}
+.cinema-filters button[aria-pressed=true] b {color:#ffda76}
+#cinema-grid {
+  display:grid;list-style:none;padding:0;grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:clamp(1.4rem,2.3vw,2.2rem) clamp(.9rem,1.65vw,1.6rem)
+}
+.cinema-card {
+  display:grid;position:relative;text-align:left;width:100%;cursor:zoom-in;
+  grid-template-columns:minmax(0,1fr);line-height:1.35;isolation:isolate;
+}
+.cinema-poster {
+  background:#24344b url("art/reels.svg") no-repeat;background-size:1000% 500%;
+  aspect-ratio:3/4;width:100%;image-rendering:pixelated;
+}
+.cinema-card .cinema-poster {
+  grid-area:1/1;box-shadow:inset 0 0 0 2px var(--ink),0 3px var(--ink);border-radius:.58rem
+}
+.cinema-rating {font:400 1.52rem/1 var(--pixel);color:var(--ink);gap:.2em}
+.cinema-rating::before {
+  content:"";background:currentColor;width:.68em;height:.65em;
+  clip-path:polygon(40% 0,60% 0,60% 16%,70% 16%,70% 33%,100% 33%,100% 50%,90% 50%,90% 60%,80% 60%,80% 83%,90% 83%,90% 100%,70% 100%,70% 90%,60% 90%,60% 80%,40% 80%,40% 90%,30% 90%,30% 100%,10% 100%,10% 83%,20% 83%,20% 60%,10% 60%,10% 50%,0 50%,0 33%,30% 33%,30% 16%,40% 16%)
+}
+.cinema-card .cinema-rating {
+  grid-area:1/1;align-self:end;justify-self:end;position:relative;
+  background:#ffdc79;min-width:2.93rem;justify-content:center;
+  padding:.08rem .45rem .1rem .37rem;border:2px solid var(--ink);
+  border-radius:.48rem 0 .5rem 0;
+}
+.cinema-label {display:block;margin:.86rem 0 .22rem;font-weight:800;font-size:clamp(1rem,1.28vw,1.17rem);text-wrap:pretty}
+.cinema-note {color:var(--muted);font-size:.92rem;line-height:1.42;text-wrap:pretty;overflow-wrap:anywhere}
+@media(hover:hover) {
+  .cinema-card:hover .cinema-label {color:#245da5}
+  .cinema-card:hover .cinema-poster,.cinema-card:hover .cinema-rating {transform:translateY(-.28rem)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .cinema-card .cinema-poster,.cinema-card .cinema-rating {transition:transform .16s}
+}
+#cinema-pages[hidden] {display:none}
+#cinema-pages,.cinema-steps {justify-content:center;gap:.55rem}
+#cinema-pages {margin-top:2.2rem}
+#cinema-pages button,.cinema-steps button {
+  width:2.6rem;height:2.6rem;border-radius:.55rem;font:400 1.65rem/1 var(--pixel);
+}
+#cinema-pages button:is(:first-child,:last-child),.cinema-steps button {
+  border:2px solid var(--ink);box-shadow:0 2px var(--ink);
+  font:700 1.22rem/1 system-ui,sans-serif;background:var(--paper)
+}
+#cinema-pages button:disabled {opacity:.36;cursor:default}
+#cinema-pages button:enabled:hover,.cinema-steps button:hover {background:#ffdc79}
+#cinema-pages button[aria-current=page] {background:var(--ink);color:var(--paper)}
+/* The large poster is left unobstructed. Its caption doubles as a ticket stub. */
+#cinema-viewer {width:min(92%,44rem);border-radius:.95rem}
+.cinema-sheet {position:relative}
+.cinema-enlarged {display:grid;grid-template-columns:48% 1fr;align-items:stretch}
+.cinema-enlarged .cinema-poster {align-self:center}
+.cinema-caption {
+  padding:4rem 1.75rem 5.5rem;display:flex;flex-direction:column;justify-content:center;
+  border-left:2px dashed #cbc6bc;overflow-wrap:anywhere
+}
+#cinema-name {font:800 clamp(1.35rem,2.55vw,1.9rem)/1.18 "DM Sans",system-ui,sans-serif;text-wrap:balance}
+#cinema-alt {font-size:.96rem;line-height:1.3;color:var(--muted);margin-top:.55rem}
+.cinema-caption .cinema-rating {font-size:2rem;margin-top:1.2rem;gap:.32em}
+.cinema-caption .cinema-rating::before {background:#ed9824}
+.cinema-caption .cinema-note {margin-top:1.15rem;color:var(--ink);font-size:1.08rem}
+.cinema-caption .cinema-note[lang=en] {font:italic 1.24rem/1.35 Georgia,serif}
+.cinema-steps {position:absolute;bottom:1.5rem;left:48%;right:0;gap:1rem}
+#cinema-index {font:400 1.6rem/1 var(--pixel);min-width:4rem;text-align:center}
+@media(max-width:1060px) {#cinema-grid {grid-template-columns:repeat(4,minmax(0,1fr));column-gap:1.1rem}}
+@media(max-width:745px) {
+  #cinema-grid {grid-template-columns:repeat(3,minmax(0,1fr));column-gap:.95rem}
+  .cinema-filters {gap:.15rem}
+  .cinema-filters button {padding-inline:.65rem;font-size:.91rem}
+  .cinema-head {margin-bottom:1.25rem}
+  .cinema-caption {padding-inline:1.2rem}
+}
+@media(max-width:620px) {
+  .cinema-head {flex-direction:column;align-items:flex-start;gap:.95rem}
+  .cinema-filters {width:100%;justify-content:space-between}
+  .cinema-filters button {font-size:clamp(.785rem,3.6vw,.97rem);gap:.34em;padding-inline:.59em;min-height:2.55rem}
+  #cinema-viewer {width:min(90%,23rem)}
+  .cinema-enlarged {display:block}
+  .cinema-enlarged .cinema-poster {margin:auto;width:min(100%,42dvh)}
+  .cinema-caption {text-align:center;border:0;border-top:2px dashed #cbc6bc;padding:1.05rem}
+  #cinema-name {font-size:1.25rem}
+  #cinema-alt {font-size:.9rem;margin-top:.28rem}
+  .cinema-caption .cinema-rating {font-size:1.65rem;margin:.54rem auto 0}
+  .cinema-caption .cinema-note,.cinema-caption .cinema-note[lang=en] {margin-top:.4rem;font-size:1rem}
+  .cinema-steps {position:static;padding:0 0 1.15rem}
+}
+@media(max-width:540px) {
+  #cinema-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cinema-card .cinema-rating {font-size:1.35rem;min-width:2.6rem}
+  .cinema-note {font-size:.88rem}
+  .cinema-label {margin-top:.72rem}
+  #cinema-pages {gap:.24rem;margin-top:1.75rem}
+}
+@media(max-width:360px) {
+  #cinema-grid {column-gap:.72rem}
+  .cinema-filters button {padding-inline:.41em}
+  #cinema-pages button {width:2.35rem}
+}
