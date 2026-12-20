@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="life.css">
   <link rel="stylesheet" href="mini.css">
   <link rel="stylesheet" href="ipod.css">
+  <link rel="stylesheet" href="study.css">
   <style>
     .intro .actions {margin-top:1.35rem}
     .intro .btn {white-space:nowrap}
@@ -46,6 +47,7 @@
   <script src="life.js" defer></script>
   <script src="mini.js" defer></script>
   <script src="ipod.js" defer></script>
+  <script src="study.js" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -372,8 +374,50 @@
 <p><span class="zh" lang="zh-CN">最后还得亲手改一遍，记下准备示范和返工各花了多久。预实验还在设计中，哪种做法更快，我也想知道。</span><span class="en" lang="en">I’ll edit the results myself and count the time spent on both examples and revisions. I’m designing the pilot now. I’d like to know which approach actually saves time.</span></p>
 
     </div></template>
+<section id="study-room" aria-labelledby="study-title" data-phase="ready" data-mode="focus">
+  <div class="container study-layout">
+    <div class="study-panel">
+      <h2 id="study-title"><span class="zh" lang="zh-CN">让 <b>Mini Peter</b> 陪伴自习</span><span class="en" lang="en">Study with Mini Peter</span></h2>
+      <p id="study-msg" role="status">旁边的座位给你留着。</p>
+      <div class="study-choices" role="group" aria-label="自习或休息时长" data-zh="自习或休息时长" data-en="Focus or break duration">
+        <button type="button" data-session="25" aria-pressed="true"><span class="zh">25 分钟</span><span class="en">25 min</span></button>
+        <button type="button" data-session="50" aria-pressed="false"><span class="zh">50 分钟</span><span class="en">50 min</span></button>
+        <button type="button" data-session="5" aria-pressed="false"><span class="zh">休息 5 分钟</span><span class="en">5 min break</span></button>
+      </div>
+      <div class="study-readout">
+        <div id="study-clock" role="timer" aria-label="剩余时间" data-zh="剩余时间" data-en="Time remaining">25:00</div>
+        <div class="study-track" aria-hidden="true"><div id="study-meter"></div></div>
+      </div>
+      <div class="study-controls">
+        <button type="button" id="study-start">开始自习</button>
+        <button type="button" id="study-reset" disabled><svg aria-hidden="true" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 3v5h5M3 8a7.4 7.4 0 1 1 .5 5"/></svg><span class="zh">重置</span><span class="en">Reset</span></button>
+        <button type="button" id="study-bell" aria-pressed="true" aria-label="结束提示音"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 9a5.5 5.5 0 1 1 11 0c0 3 1.25 4.5 2 5.5h-15c.75-1 2-2.5 2-5.5ZM10 2v1m-1.5 14q1.5 1.6 3 0"/><path class="quiet-slash" d="M2 2l16 16"/></svg></button>
+      </div>
+    </div>
+    <canvas id="study-scene" width="210" height="126" aria-hidden="true"></canvas>
+  </div>
+</section>
 </main>
-<footer class="container"><a class="home" href="#top"><img src="art/cat.svg" alt="" width="29" height="25">Peter</a><span>© 2026</span><a href="https://github.com/petergrammy" target="_blank" rel="noopener"><svg aria-hidden="true" class=""><use href="#gh"/></svg>GitHub</a></footer>
+<footer class="container peter-footer">
+  <div class="peter-links">
+    <a class="home" href="#top"><img src="art/cat.svg" alt="" width="29" height="25">Peter</a>
+    <div class="peter-social">
+      <a href="mailto:peterdong@sjtu.edu.cn">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.2"/></svg>peterdong@sjtu.edu.cn</a>
+      <a href="https://github.com/petergrammy" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#gh"/></svg>GitHub</a>
+      <a href="https://discord.gg/bJv4WhvpE" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M3.9 5.2Q6 4.1 9 3.6L9.8 5q2.2-.3 4.4 0l.8-1.4q3 .5 5.1 1.6 3.5 5.2 3.1 12.3-2.6 2-5.9 2.9l-1.2-2q1.4-.5 2.5-1.3l-.6-.5q-6 2.8-12 0l-.6.5q1.1.8 2.5 1.3l-1.2 2Q3.4 19.5.8 17.5.4 10.4 3.9 5.2ZM6.2 12.6a2 2.35 0 1 0 4 0 2 2.35 0 1 0-4 0Zm7.6 0a2 2.35 0 1 0 4 0 2 2.35 0 1 0-4 0Z"/></svg>Discord</a>
+      <a href="https://y.music.163.com/m/user?id=555784580&amp;dlt=0846&amp;app_version=9.6.43" target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true"><use href="#notes"/></svg><span class="zh">网易云音乐</span><span class="en">NetEase Music</span></a>
+    </div>
+  </div>
+  <div class="peter-signoff">
+    <small>© 2026</small>
+    <div class="peter-games"><span class="zh">如果你想和我一起玩游戏...</span><span class="en">If you want to play a game with me...</span>
+      <a href="https://steamcommunity.com/profiles/76561199126988695/" target="_blank" rel="noopener noreferrer">Steam ↗</a>
+    </div>
+  </div>
+</footer>
 <dialog id="detail" aria-labelledby="detail-title">
   <div class="inside">
     <button class="close" type="button" aria-label="关闭" data-zh="关闭" data-en="Close" autofocus><svg aria-hidden="true"><use href="#plus"/></svg></button>
