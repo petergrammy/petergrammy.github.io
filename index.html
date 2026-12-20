@@ -15,6 +15,17 @@
   <link rel="stylesheet" href="life.css">
   <link rel="stylesheet" href="mini.css">
   <link rel="stylesheet" href="ipod.css">
+  <style>
+    .intro .actions {margin-top:1.35rem}
+    .intro .btn {white-space:nowrap}
+    @media (max-width:410px) {
+      .intro .actions {gap:.55rem}
+      .intro .btn {padding-inline:.65rem;gap:.4rem;font-size:.9rem}
+    }
+    @media (max-width:355px) {
+      .intro .btn {padding-inline:.46rem;gap:.3rem;font-size:.875rem}
+    }
+  </style>
   <script src="tracks.js" defer></script>
   <script src="journals.js" defer></script>
   <script src="player.js" defer></script>
@@ -54,7 +65,8 @@
 <a href="#music" class="skip"><span class="zh" lang="zh-CN">跳到正文</span><span class="en" lang="en">Skip to content</span></a>
 <main><section class="scene" aria-labelledby="hello"><div class="landscape" aria-hidden="true"></div>
 <header class="container header"><a class="logo" href="#top"><img src="art/cat.svg" alt="" width="44" height="38">Peter</a><nav id="main-nav" data-zh="主导航" data-en="Main navigation" aria-label="主导航"><a href="#music"><span class="zh" lang="zh-CN">专辑墙</span><span class="en" lang="en">Albums</span></a><a href="#projects"><span class="zh" lang="zh-CN">项目</span><span class="en" lang="en">Projects</span></a><a href="#about"><span class="zh" lang="zh-CN">关于我</span><span class="en" lang="en">About</span></a><a href="#writing"><span class="zh" lang="zh-CN">随笔与诗</span><span class="en" lang="en">Writing</span></a></nav><div class="utility"><button id="lang" type="button" data-zh="Switch to English" data-en="切换到中文" aria-label="Switch to English"><span class="zh" lang="zh-CN">EN</span><span class="en" lang="en">中文</span></button><button type="button" id="menu" aria-controls="main-nav" aria-expanded="false" data-zh="导航菜单" data-en="Navigation menu" aria-label="导航菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h18v3H3zm0 7h18v3H3zm0 7h18v3H3z"/></svg></button></div></header>
-<div class="container intro"><h1 id="hello">Hi, I'm Peter!<span class="sparkles" aria-hidden="true"><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg></span></h1><p><span class="zh" lang="zh-CN">我从小就知道我要“干点什么”，<br class="desktop">也许是写小说，也许是成为诗人，<span class="last-thought">也许是去闹革命。</span></span><span class="en" lang="en">As a kid I knew I had to do <em>something</em>.<br class="desktop"> Write a novel, maybe. Become a poet.<br class="desktop"> Maybe start a revolution.</span></p><div class="actions"><a href="#about" class="btn primary"><svg aria-hidden="true" class="folder"><use href="#folder"/></svg><span class="zh" lang="zh-CN">认识一下</span><span class="en" lang="en">About me</span></a><button type="button" class="btn music" aria-pressed="false" id="play"><svg aria-hidden="true" class=""><use href="#notes"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="play-label"><span class="zh" lang="zh-CN">听首歌</span><span class="en" lang="en">Play a song</span></span></button><span id="music-status" class="sr" role="status"></span></div></div></section>
+<div class="container intro"><h1 id="hello">Hi, I'm Peter!<span class="sparkles" aria-hidden="true"><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg></span></h1>
+  <div class="actions"><a href="#about" class="btn primary"><svg aria-hidden="true" class="folder"><use href="#folder"/></svg><span class="zh" lang="zh-CN">我是谁？谁是我？</span><span class="en" lang="en">Who am I?</span></a><button type="button" class="btn music" aria-pressed="false" id="play"><svg aria-hidden="true" class=""><use href="#notes"/></svg><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="play-label"><span class="zh" lang="zh-CN">听首歌</span><span class="en" lang="en">Play a song</span></span></button><span id="music-status" class="sr" role="status"></span></div></div></section>
 
 <section class="record" id="music" aria-labelledby="tune-title">
   <div class="container listening-room"><div class="crate-heading">
