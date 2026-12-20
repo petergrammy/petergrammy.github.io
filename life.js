@@ -20,7 +20,7 @@
   ].map(([fileId,zh,en,zhAlt,enAlt,position])=>({fileId,zh,en,zhAlt,enAlt,position}));
   const viewer=byId('viewer'), space=byId('read-space'), paper=byId('folio'), zoom=byId('zoom-image');
   const text=byId('transcript'), leaf=byId('leaf'), portrait=byId('portrait');
-  let picture=0, current=0, total=0, shelf='photos', typed=false;
+  let picture=0, current=0, total=0, shelf='photos', typed=false, fromBooks=false;
   const caption=i=>lang(photos[i].zh,photos[i].en);
   const description=i=>lang(photos[i].zhAlt,photos[i].enAlt);
   const photo=i=>file('photos/'+photos[i].fileId+'.jpg');
@@ -71,16 +71,17 @@
     byId('page-prev').disabled=!album&&current===0;
     byId('page-next').disabled=!album&&id===total;
     if(album) setPicture(current);
-    if(book) try {sessionStorage.setItem(rememberKey(),String(current));} catch{}
+    if(book && !fromBooks) try {sessionStorage.setItem(rememberKey(),String(current));} catch{}
     space.scrollTop=space.scrollLeft=0;
   }
-  function read(section,firstPage=false) {
+  function read(section,page=null,preview=false) {
+    fromBooks=preview;
     shelf=section;
     typed=false;
     const album=shelf==='photos', long=shelf==='article';
     total=album?photos.length:long?1:window.PETER_JOURNALS[shelf].length;
-    let i=album?picture:0;
-    if(!album&&!long&&!firstPage) try {i=Number.parseInt(sessionStorage.getItem(rememberKey()),10)||0;} catch{}
+    let i=album?picture:(page ?? 1)-1;
+    if(!album&&!long&&page===null) try {i=Number.parseInt(sessionStorage.getItem(rememberKey()),10)||0;} catch{}
     showPage(i);
     viewer.showModal();
     space.scrollTop=space.scrollLeft=0;
@@ -89,7 +90,15 @@
   on('film-prev',()=>setPicture(picture-1));
   on('shuffle-photo',()=>setPicture(picture+1+Math.floor(Math.random()*(photos.length-1))));
   on('see-photo',()=>read('photos'));
-  on('room-page',()=>read('2024',true));
+  on('room-page',()=>read('2024',1));
+  // Checking a citation should not overwrite the reader's place in the journal.
+  window.addEventListener('peter:journal',e=>{
+    const {year,page}=e.detail || {};
+    const pages=window.PETER_JOURNALS[year];
+    if(!Array.isArray(pages) || !Number.isInteger(page) || page<1 || page>pages.length)return;
+    read(String(year),page,true);
+    e.preventDefault();
+  });
   on('left-right',()=>read('article'));
   document.querySelectorAll('[data-notebook]').forEach(button=>button.addEventListener('click',()=>read(button.dataset.notebook)));
   on('page-prev',()=>showPage(current-1));

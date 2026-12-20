@@ -1,0 +1,152 @@
+/* Two wooden shelves face a page of the journal. */
+#books {border-top:1px solid #ccd0ca}
+.shelf-top,#shelf-title,#draw-book,.reading-byline,.reading-flip,.reading-footer {
+  display:flex;align-items:center
+}
+.shelf-top,.reading-footer {justify-content:space-between;gap:1rem}
+#shelf-title {gap:.39em}
+#shelf-title svg {width:1.13em;height:auto}
+#draw-book,.reading-flip button {
+  display:inline-flex;align-items:center;justify-content:center;min-height:2.54rem;
+  border:2px solid var(--ink);border-radius:.55rem;box-shadow:0 2px var(--ink);
+  font-weight:700;background:var(--paper);line-height:1.15
+}
+#draw-book {gap:.5rem;padding:.52rem .83rem;font-size:.92rem}
+#draw-book svg {width:1.09rem;height:auto}
+#draw-book:hover,.reading-flip button:hover {background:#ffda76}
+#draw-book:active,.reading-flip button:active {transform:translateY(2px);box-shadow:none}
+.shelf-motto {display:inline-block;font-size:1.02rem;color:var(--muted);margin:1rem 0 1.45rem;line-height:1.65;text-wrap:pretty}
+.shelf-motto:hover,#reading-sources a:hover,#reading-original:hover {color:#2259a5;text-decoration:underline;text-underline-offset:4px}
+.shelf-layout {display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(1.9rem,3.5vw,3.75rem);align-items:stretch}
+.shelf-layout>* {min-width:0}
+.bookcase {align-self:center;--wood:linear-gradient(#ffdf9e 0 19%,#df9959 19% 64%,#ad5e39 64% 100%)}
+.shelf-track {display:grid;gap:.76rem}
+.shelf-row {position:relative;display:flex;align-items:flex-end;padding:1rem .85rem .95rem;gap:1px}
+.shelf-row::after {
+  content:"";position:absolute;bottom:0;left:0;right:0;height:1.05rem;border:2px solid var(--ink);
+  border-radius:4px;background:var(--wood);box-shadow:0 3px 0 #56362022,0 7px 0 #795f4610;
+}
+.cloth-brick {--cloth:#a83c35;--stamp:#ffe29d}
+.cloth-mist {--cloth:#b6d0d2;--stamp:#274358}
+.cloth-pine {--cloth:#285747;--stamp:#ffda7e}
+.cloth-wheat {--cloth:#f2d499;--stamp:#80512c}
+.cloth-earth {--cloth:#975235;--stamp:#ffe8a9}
+.cloth-blue {--cloth:#386799;--stamp:#ffe6a4}
+.cloth-wine {--cloth:#662d47;--stamp:#ffcf8a}
+.cloth-sea {--cloth:#6aafae;--stamp:#193d4b}
+.cloth-rose {--cloth:#eaa3a1;--stamp:#6d2934}
+.cloth-amber {--cloth:#efb145;--stamp:#723823}
+.cloth-night {--cloth:#243755;--stamp:#ebc375}
+.book-spine {
+  position:relative;display:flex;flex:1 0 0;min-width:0;align-items:center;flex-direction:column;
+  min-height:var(--height);height:auto;background:var(--cloth);color:var(--stamp);border:2px solid #202438;
+  box-shadow:inset 3px 0 #fff2c734,inset -4px 0 #19182938,inset 0 3px #fff2c72a,inset 0 -4px #1113283d;
+  border-radius:5px 5px 2px 2px;padding:1.18rem 0 2.75rem;line-height:1;
+}
+.book-spine:nth-child(3n+1) {flex-grow:.89}
+.book-spine:nth-child(4n+3) {flex-grow:1.16}
+.book-spine span {
+  flex:none;writing-mode:vertical-rl;white-space:nowrap;text-orientation:mixed;
+  font:700 1.025rem/1.1 "Songti SC","STSong","Noto Serif SC",serif;letter-spacing:.095em
+}
+html[lang=en] .book-spine span {text-orientation:sideways;font:700 .83rem/1.05 Georgia,serif;letter-spacing:0}
+.book-spine::before,.book-spine::after {
+  content:"";position:absolute;left:0;right:0;background:currentColor;opacity:.83;
+  height:2px;top:.46rem;box-shadow:0 3px currentColor
+}
+.book-spine::after {top:auto;bottom:.63rem}
+.book-spine:nth-child(3n+1)::before,.book-spine:nth-child(3n+1)::after {height:4px;box-shadow:none}
+.book-spine:nth-child(3n+2)::before {display:none}
+.book-spine:nth-child(3n+2) span {background:#fff4d9dd;color:var(--ink);padding:.36rem .14rem;border-radius:2px}
+.book-spine svg {position:absolute;bottom:1.35rem;width:.92rem;height:.92rem}
+.book-spine[aria-pressed=true] {
+  z-index:1;transform:translateY(-.66rem);
+  box-shadow:inset 3px 0 #fff1bd47,inset -4px 0 #15182930,inset 0 3px #fff1bd30,0 4px var(--ink),0 7px #502c2926;
+}
+.book-spine[aria-pressed=true] span::before {
+  content:"";position:absolute;bottom:calc(100% + .4rem);left:50%;transform:translateX(-50%);
+  width:16px;height:10px;background:var(--ink);
+  clip-path:polygon(0 0,100% 0,100% 25%,82% 25%,82% 50%,66% 50%,66% 75%,57% 75%,57% 100%,43% 100%,43% 75%,34% 75%,34% 50%,18% 50%,18% 25%,0 25%)
+}
+.book-spine:focus-visible {outline-offset:1px;z-index:2}
+#book-cat {flex:1.86 0 0;min-width:0}
+.shelf-cat {display:block;width:100%;height:auto}
+@media(hover:hover) {
+  .book-spine:hover {transform:translateY(-.45rem);filter:brightness(1.08)}
+  .book-spine[aria-pressed=true]:hover {transform:translateY(-.74rem)}
+  #book-cat:hover {transform:translateY(-3px)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .book-spine,#book-cat {transition:transform .16s ease-out}
+}
+/* Paper, ruled lines and a cloth bookmark. */
+.reading-leaf {
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;
+  gap:1.3rem;padding:clamp(1.45rem,2.32vw,2.2rem) clamp(1.45rem,2.6vw,2.5rem) 1.42rem;
+  background:#fff8e5;border:2px solid var(--ink);border-radius:.52rem .94rem .94rem .52rem;
+  box-shadow:inset 6px 0 #f4dca7,inset 8px 0 #ad7b4645,0 3px #f8e4ba,0 5px var(--ink)
+}
+.reading-leaf::after {
+  content:"";position:absolute;width:1.55rem;height:3.05rem;top:-2px;right:1.7rem;
+  background:linear-gradient(to right,#93372c 0 8%,#e3674e 8% 19%,#c84737 19% 90%,#922e23 90%);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)
+}
+#reading-title {padding-right:2rem;font:800 clamp(1.42rem,2.05vw,2rem)/1.22 "Songti SC","STSong","Noto Serif SC",Georgia,serif;letter-spacing:.025em;text-wrap:balance}
+html[lang=en] #reading-title {font:700 clamp(1.35rem,1.95vw,1.95rem)/1.15 Georgia,serif;letter-spacing:-.022em}
+.reading-byline {margin:.58rem 0 1.2rem;gap:.95rem;color:#6b5744;font-size:.95rem;font-weight:600}
+#reading-score {color:#935416;font:400 1.42rem/1 var(--pixel)}
+#reading-excerpt {--rule:1.92rem;font-size:clamp(1.02rem,1.29vw,1.15rem);line-height:var(--rule)}
+#reading-excerpt p {
+  background:repeating-linear-gradient(transparent 0 calc(var(--rule) - 1px),#a8936b3b calc(var(--rule) - 1px) var(--rule));
+  white-space:pre-line;text-wrap:pretty;font-family:"Songti SC","STSong","Noto Serif SC",serif;font-weight:500
+}
+#reading-excerpt p[lang=en] {--rule:1.58rem;font:400 1.055rem/var(--rule) Georgia,serif}
+#reading-excerpt p+p {margin-top:.79rem}
+#reading-original {display:inline-block;font:600 .83rem/1.2 "DM Sans",system-ui,sans-serif;color:var(--muted);text-decoration:underline;text-underline-offset:.2em;padding:.7rem 0 .3rem}
+.reading-footer {gap:.3rem .65rem;flex-wrap:wrap;border-top:1px dashed #bca27c;padding-top:1.1rem}
+#reading-sources {display:grid;align-content:center;gap:.15rem}
+#reading-sources a {display:inline-block;color:#525e6d;font-size:.875rem;font-weight:650;line-height:1.7}
+.reading-flip {gap:.56rem;margin-left:auto}
+.reading-flip button {font:700 1.2rem/1 system-ui,sans-serif;min-height:2.48rem;width:2.48rem}
+#reading-count {display:block;font:400 1.48rem/1 var(--pixel);min-width:3.32rem;text-align:center}
+@media(min-width:741px) and (max-width:840px) {
+  .header nav {gap:.78rem;font-size:.89rem}
+  .header {gap:.8rem}
+}
+@media(min-width:961px) and (max-width:1110px) {
+  .shelf-layout {gap:1.55rem;grid-template-columns:1.13fr 1fr}
+  .shelf-row {padding-inline:.45rem}
+  .reading-leaf {padding-inline:1.28rem}
+}
+@media(max-width:960px) {
+  .shelf-layout {grid-template-columns:1fr;gap:1.55rem}
+  .shelf-track {display:flex;gap:1px;align-items:flex-end;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#cca87c transparent;padding:2rem .4rem 0}
+  .shelf-row {display:contents}
+  .bookcase {min-width:0}
+  .shelf-row::after {display:none}
+  .bookcase::after {content:"";display:block;height:.89rem;background:var(--wood);border-radius:4px;border:2px solid var(--ink);box-shadow:0 4px #57362020}
+  .shelf-track .book-spine {flex:0 0 clamp(2.76rem,12.4vw,3.3rem)}
+  #book-cat {flex:0 0 5.45rem}
+  .shelf-motto {margin-bottom:.35rem}
+  .reading-leaf {min-height:18.5rem;padding:1.4rem 1.65rem 1.25rem}
+}
+@media(max-width:560px) {
+  #draw-book {font-size:.86rem;gap:.37rem;padding:.42rem .59rem}
+  .shelf-motto {font-size:.92rem}
+  .reading-leaf {padding:1.38rem 1.19rem 1.2rem 1.26rem;gap:1rem}
+  .reading-leaf::after {right:1.35rem;width:1.35rem;height:2.58rem}
+  .reading-byline {margin:.44rem 0 .8rem}
+  #reading-excerpt {--rule:1.75rem;font-size:1rem}
+  #reading-excerpt p[lang=en] {--rule:1.52rem;font-size:1.02rem}
+  .reading-footer {padding-top:.65rem;flex-direction:column;gap:.52rem;text-align:center}
+  .reading-flip {gap:.46rem;margin:auto}
+  .reading-flip button {width:2.75rem;min-height:2.75rem}
+  #reading-count {min-width:2.85rem;font-size:1.36rem}
+  #reading-sources a {font-size:.79rem}
+}
+@media(max-width:362px) {
+  #draw-book {font-size:.81rem;padding:.37rem .46rem}
+  #draw-book svg {display:none}
+  #shelf-title {font-size:1.92rem}
+  html[lang=zh-CN] #shelf-title {font-size:1.5rem}
+}

@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="ipod.css">
   <link rel="stylesheet" href="study.css">
   <link rel="stylesheet" href="films.css">
+  <link rel="stylesheet" href="books.css">
   <style>
     .intro .actions {margin-top:1.35rem}
     .intro .btn {white-space:nowrap}
@@ -50,6 +51,7 @@
   <script src="ipod.js" defer></script>
   <script src="study.js" defer></script>
   <script src="films.js" defer></script>
+  <script src="books.js" defer></script>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -81,7 +83,7 @@
 </svg>
 <a href="#music" class="skip"><span class="zh" lang="zh-CN">跳到正文</span><span class="en" lang="en">Skip to content</span></a>
 <main><section class="scene" aria-labelledby="hello"><div class="landscape" aria-hidden="true"></div>
-<header class="container header"><a class="logo" href="#top"><img src="art/cat.svg" alt="" width="44" height="38">Peter</a><nav id="main-nav" data-zh="主导航" data-en="Main navigation" aria-label="主导航"><a href="#music"><span class="zh" lang="zh-CN">专辑墙</span><span class="en" lang="en">Albums</span></a><a href="#projects"><span class="zh" lang="zh-CN">项目</span><span class="en" lang="en">Projects</span></a><a href="#about"><span class="zh" lang="zh-CN">关于我</span><span class="en" lang="en">About</span></a><a href="#writing"><span class="zh" lang="zh-CN">随笔与诗</span><span class="en" lang="en">Writing</span></a><a href="#films"><span class="zh" lang="zh-CN">影视评分</span><span class="en" lang="en">Film &amp; TV</span></a></nav><div class="utility"><button id="lang" type="button" data-zh="Switch to English" data-en="切换到中文" aria-label="Switch to English"><span class="zh" lang="zh-CN">EN</span><span class="en" lang="en">中文</span></button><button type="button" id="menu" aria-controls="main-nav" aria-expanded="false" data-zh="导航菜单" data-en="Navigation menu" aria-label="导航菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h18v3H3zm0 7h18v3H3zm0 7h18v3H3z"/></svg></button></div></header>
+<header class="container header"><a class="logo" href="#top"><img src="art/cat.svg" alt="" width="44" height="38">Peter</a><nav id="main-nav" data-zh="主导航" data-en="Main navigation" aria-label="主导航"><a href="#music"><span class="zh" lang="zh-CN">专辑墙</span><span class="en" lang="en">Albums</span></a><a href="#projects"><span class="zh" lang="zh-CN">项目</span><span class="en" lang="en">Projects</span></a><a href="#about"><span class="zh" lang="zh-CN">关于我</span><span class="en" lang="en">About</span></a><a href="#writing"><span class="zh" lang="zh-CN">随笔与诗</span><span class="en" lang="en">Writing</span></a><a href="#books"><span class="zh" lang="zh-CN">读书</span><span class="en" lang="en">Books</span></a><a href="#films"><span class="zh" lang="zh-CN">影视评分</span><span class="en" lang="en">Film &amp; TV</span></a></nav><div class="utility"><button id="lang" type="button" data-zh="Switch to English" data-en="切换到中文" aria-label="Switch to English"><span class="zh" lang="zh-CN">EN</span><span class="en" lang="en">中文</span></button><button type="button" id="menu" aria-controls="main-nav" aria-expanded="false" data-zh="导航菜单" data-en="Navigation menu" aria-label="导航菜单"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h18v3H3zm0 7h18v3H3zm0 7h18v3H3z"/></svg></button></div></header>
 <div class="container intro"><h1 id="hello">Hi, I'm Peter!<span class="sparkles" aria-hidden="true"><svg><use href="#spark"/></svg><svg><use href="#spark"/></svg></span></h1>
   <div id="morning-verse" lang="en">
     <figure id="verse-corinnas-going-maying">
@@ -376,6 +378,96 @@
 <p><span class="zh" lang="zh-CN">最后还得亲手改一遍，记下准备示范和返工各花了多久。预实验还在设计中，哪种做法更快，我也想知道。</span><span class="en" lang="en">I’ll edit the results myself and count the time spent on both examples and revisions. I’m designing the pilot now. I’d like to know which approach actually saves time.</span></p>
 
     </div></template>
+<section id="books" class="container chapter" aria-labelledby="shelf-title">
+  <div class="shelf-top">
+    <h2 id="shelf-title">
+      <svg viewBox="0 0 33 28" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="#17243e" d="M0 6h3V3h3V1h7v1h2v1h3V2h2V1h7v2h3v3h3v18H20v1h-2v2h-3v-2h-2v-1H0Z"/>
+        <path fill="#ce5945" d="M2 8h29v14H19v1h-2v1h-1v-1h-2v-1H2Z"/>
+        <path fill="#edb96a" d="M4 5h25v15h-9v1h-7v-1H4Z"/>
+        <path fill="#fff3c9" d="M6 3h6v1h2v1h1v14h-2v-1h-3v-1H6ZM27 3h-6v1h-2v1h-1v14h2v-1h3v-1h4Z"/>
+        <path fill="#b58754" d="M8 8h5v1H8Zm0 3h5v1H8Zm12-3h5v1h-5Zm0 3h5v1h-5Z"/>
+        <path fill="#17243e" d="M15 5h3v16h-3Z"/><path fill="#e4503b" d="M21 3h4v10h-1v-1h-2v1h-1Z"/>
+      </svg>
+      <span class="zh" lang="zh-CN">我的书架</span><span class="en" lang="en">My bookshelf</span>
+    </h2>
+    <button type="button" id="draw-book">
+      <svg viewBox="0 0 18 18" aria-hidden="true" shape-rendering="crispEdges">
+        <path fill="#17243e" d="M3 0h12v1h2v2h1v12h-1v2h-2v1H3v-1H1v-2H0V3h1V1h2Z"/>
+        <path fill="#ffda76" d="M3 2h12v1h1v12h-1v1H3v-1H2V3h1Z"/>
+        <path fill="#17243e" d="M4 4h3v3H4Zm7 0h3v3h-3ZM4 11h3v3H4Zm7 0h3v3h-3ZM8 8h2v2H8Z"/>
+      </svg>
+      <span class="zh">随便抽一本</span><span class="en">Pick a book</span>
+    </button>
+  </div>
+  <a class="shelf-motto" data-year="2023" data-page="3" href="pages/2023-3.jpg" aria-haspopup="dialog">
+    <span class="zh">“我认为，评价一部优秀作品的试金石，就是看它能不能把人的屁股挪开。”</span>
+    <span class="en">“For me, the test of a great work is whether it can get you to move your ass.”</span>
+    <span aria-hidden="true">↗</span>
+  </a>
+  <div class="shelf-layout">
+    <div class="bookcase" role="group" data-zh="选一本书读随想" data-en="Choose a book to read my notes" aria-label="选一本书读随想">
+      <div class="shelf-track">
+        <div class="shelf-row"></div>
+        <div class="shelf-row">
+          <button id="book-cat" type="button" data-zh="让小猫挑一本书" data-en="Let the cat pick a book" aria-label="让小猫挑一本书">
+            <svg class="shelf-cat" aria-hidden="true" viewBox="0 0 48 56" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">
+  <path fill="#19233e" d="M2 47H46V49H45V54H46V56H2V55H1V48H2Z"/>
+  <path fill="#b84f3f" d="M3 48H45V49H42V54H45V55H3V54H2V49H3Z"/>
+  <path fill="#ff9270" d="M3 49H8V50H3ZM4 50H5V53H4Z"/>
+  <path fill="#78373a" d="M3 53H8V54H3ZM8 49H11V54H8Z"/>
+  <path fill="#e1b784" d="M10 49H44V54H10Z"/>
+  <path fill="#fff4cc" d="M10 49H44V51H10ZM12 52H37V53H12ZM39 52H44V53H39Z"/>
+  <path fill="#19233e" d="M4 39H43V40H44V47H43V48H4V46H5V41H4Z"/>
+  <path fill="#347767" d="M5 40H42V41H43V46H42V47H5V46H7V41H5Z"/>
+  <path fill="#6ba988" d="M36 41H42V42H36ZM41 42H42V44H41Z"/>
+  <path fill="#235456" d="M33 41H36V46H33ZM36 45H42V46H36Z"/>
+  <path fill="#e1b784" d="M6 41H34V46H6Z"/>
+  <path fill="#fff4cc" d="M6 42H33V43H6ZM6 44H17V45H6ZM20 44H34V45H20Z"/>
+  <path fill="#19233e" d="M13 43H20V52H18V51H17V50H16V51H15V52H13Z"/>
+  <path fill="#ffbf46" d="M14 43H19V50H18V49H17V48H16V49H15V50H14Z"/>
+  <path fill="#19233e" d="M17 24H21V21H25V19H29V18H36V19H40V21H42V23H44V26H46V35H45V37H43V39H39V40H17Z"/>
+  <path fill="#ff9a47" d="M18 25H23V22H26V21H30V20H36V21H39V22H41V24H43V27H44V35H42V37H39V38H18Z"/>
+  <path fill="#ffbe64" d="M23 24H26V21H30V20H36V21H39V23H35V22H31V23H26V25H23Z"/>
+  <path fill="#c35c37" d="M28 21H31V25H30V27H28ZM34 20H36V21H37V25H35V23H34ZM40 22H41V24H43V27H41V25H40Z"/>
+  <path fill="#fff4cc" d="M18 32H26V30H29V29H33V30H35V38H18Z"/>
+  <path fill="#19233e" d="M46 28H47V35H46V37H44V39H41V40H24V39H22V35H24V33H27V32H38V31H41V29H43V31H42V33H39V34H28V35H26V38H41V37H43V35H45V30H46Z"/>
+  <path fill="#ffbe64" d="M45 30H46V35H44V37H41V39H28V34H39V33H42V31H45Z"/>
+  <path fill="#c35c37" d="M31 34H33V36H34V37H32V36H31ZM37 34H39V36H40V37H38V36H37ZM43 31H45V33H43Z"/>
+  <path fill="#fff4cc" d="M25 35H27V34H30V36H29V38H30V39H25Z"/>
+  <path fill="#19233e" d="M5 18H8V19H10V21H12V22H18V21H20V19H22V18H25V28H27V35H25V37H23V39H20V40H7V39H5V37H3V35H2V28H4V25H5Z"/>
+  <path fill="#ff9a47" d="M6 20H8V21H10V23H12V24H18V23H21V21H23V20H24V29H25V34H23V36H21V37H7V36H5V34H4V29H6Z"/>
+  <path fill="#ffbe64" d="M5 28H8V26H11V24H18V25H20V27H22V31H5Z"/>
+  <path fill="#c35c37" d="M7 23H8V24H9V26H7ZM21 24H22V23H23V26H21ZM10 24H12V27H10ZM14 24H16V28H14ZM18 24H20V27H18ZM23 28H25V30H23Z"/>
+  <path fill="#fff4cc" d="M4 33H8V32H11V30H14V32H17V33H22V35H20V38H8V37H6V35H4Z"/>
+  <path fill="#19233e" d="M6 29H7V30H10V29H11V31H10V32H7V31H6ZM16 29H17V30H20V29H21V31H20V32H17V31H16ZM11 32H14V33H13V34H12V33H11ZM10 34H12V35H10ZM13 34H15V35H13Z"/>
+  <path fill="#ff8d7b" d="M5 32H8V33H5ZM19 32H22V33H19Z"/>
+  <path fill="#19233e" d="M4 37H6V36H11V37H12V40H4ZM16 37H18V36H23V37H24V40H16Z"/>
+  <path fill="#fff4cc" d="M5 38H6V37H10V38H11V39H5ZM17 38H18V37H22V38H23V39H17Z"/>
+  <path fill="#405578" d="M12 14H16V16H15V17H14V18H16V19H12V17H13V16H14V15H12ZM19 9H24V11H23V12H22V13H21V14H24V15H19V13H20V12H21V11H22V10H19ZM28 3H35V5H34V6H33V7H32V8H31V9H35V11H28V9H29V8H30V7H31V6H32V5H28Z"/>
+</svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="reading-leaf">
+      <div id="reading-body" aria-live="polite" aria-atomic="true">
+        <h3 id="reading-title"></h3>
+        <div class="reading-byline"><span id="reading-author"></span><span id="reading-score" hidden></span></div>
+        <div id="reading-excerpt"></div>
+      </div>
+      <div class="reading-footer">
+        <div id="reading-sources"></div>
+        <div class="reading-flip">
+          <button type="button" id="earlier-book" aria-label="上一本书" data-zh="上一本书" data-en="Previous book">←</button>
+          <span id="reading-count"></span>
+          <button type="button" id="later-book" aria-label="下一本书" data-zh="下一本书" data-en="Next book">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="films" class="container chapter" aria-labelledby="cinema-title">
   <div class="cinema-head">
     <h2 id="cinema-title">
