@@ -349,13 +349,67 @@
   </div>
 </template>
 
-<section class="container chapter bio" id="about" aria-labelledby="about-title"><div class="moments"><h2 id="about-title"><span class="zh" lang="zh-CN">关于我</span><span class="en" lang="en">A little about me</span></h2><ol><li><time datetime="2024-09">2024.09</time><div><h3><span class="zh" lang="zh-CN">在上海交大读书</span><span class="en" lang="en">Shanghai Jiao Tong University</span></h3><p><span class="zh" lang="zh-CN">安泰经济与管理学院，大数据管理与应用专业，预计 2028 年毕业。</span><span class="en" lang="en">Studying Big Data Management and Application at Antai College of Economics and Management. Expected graduation in 2028.</span></p></div></li><li><time datetime="2025-01">2025.01</time><div><h3><span class="zh" lang="zh-CN">牛津大学寒假访学</span><span class="en" lang="en">Winter at Oxford</span></h3><p><span class="zh" lang="zh-CN">大一寒假，一月到二月。相册里还有我和莎士比亚的合影。</span><span class="en" lang="en">January to February of my first year. There’s a photo of me with Shakespeare in the album.</span></p></div></li><li><time datetime="2025-10">2025.10</time><div><h3><span class="zh" lang="zh-CN">安泰迎新晚会总导演</span><span class="en" lang="en">Directing the welcome show</span></h3><p><span class="zh" lang="zh-CN">那天台上台下，演员和观众加起来有五百多人。</span><span class="en" lang="en">Between the stage and the seats, there were over 500 of us in the room.</span></p></div></li><li><time datetime="2026-12">2026.12</time><div><h3><span class="zh" lang="zh-CN">最近在做的事</span><span class="en" lang="en">What I’m working on</span></h3><p><span class="zh" lang="zh-CN">把一段伴奏扒下来，转成 C 调，再写成一组数。我给它起了个名字，叫 MBTI。</span><span class="en" lang="en">I take four bars of music, transpose them to C, and write them as numbers. I called the project MBTI.</span></p></div></li></ol></div>
+<section class="container chapter bio" id="about" aria-labelledby="about-title">
+  <div class="moments">
+    <h2 id="about-title"><span class="zh" lang="zh-CN">关于我</span><span class="en" lang="en">A little about me</span></h2>
+    <ol>
+      <li><time datetime="2024-09">2024.09</time><div><h3><span class="zh" lang="zh-CN">在上海交大读书</span><span class="en" lang="en">Shanghai Jiao Tong University</span></h3><p><span class="zh" lang="zh-CN">安泰经济与管理学院，大数据管理与应用专业，预计 2028 年毕业。</span><span class="en" lang="en">Studying Big Data Management and Application at Antai College of Economics and Management. Expected graduation in 2028.</span></p></div></li>
+      <li><time datetime="2025-01">2025.01</time><div><h3><span class="zh" lang="zh-CN">牛津大学寒假访学</span><span class="en" lang="en">Winter at Oxford</span></h3><p><span class="zh" lang="zh-CN">大一寒假，一月到二月。相册里还有我和莎士比亚的合影。</span><span class="en" lang="en">January to February of my first year. There’s a photo of me with Shakespeare in the album.</span></p></div></li>
+      <li><time datetime="2025-10">2025.10</time><div><h3><span class="zh" lang="zh-CN">安泰迎新晚会总导演</span><span class="en" lang="en">Directing the welcome show</span></h3><p><span class="zh" lang="zh-CN">那天台上台下，演员和观众加起来有五百多人。</span><span class="en" lang="en">Between the stage and the seats, there were over 500 of us in the room.</span></p></div></li>
+      <li><time datetime="2026-12">2026.12</time><div><h3><span class="zh" lang="zh-CN">最近在做的事</span><span class="en" lang="en">What I’m working on</span></h3><p><span class="zh" lang="zh-CN">把一段伴奏扒下来，转成 C 调，再写成一组数。我给它起了个名字，叫 MBTI。</span><span class="en" lang="en">I take four bars of music, transpose them to C, and write them as numbers. I called the project MBTI.</span></p></div></li>
+      <li class="current-role">
+        <time datetime="2026-12">2026.12<br><span class="zh" lang="zh-CN">至今</span><span class="en" lang="en">Present</span></time>
+        <div>
+          <h3><span class="zh" lang="zh-CN">机器学习算法工程师</span><span class="en" lang="en">Machine Learning Algorithm Engineer</span></h3>
+          <p><span lang="zh-CN">沐海信息科技</span><span class="role-type"><span class="zh" lang="zh-CN">实习</span><span class="en" lang="en">Intern</span></span></p>
+        </div>
+      </li>
+    </ol>
+  </div>
 <div class="scrapbook">
   <div class="pile"><button id="see-photo" type="button" aria-haspopup="dialog" aria-label="放大照片" data-zh="放大照片" data-en="Enlarge photo">
      <img id="portrait" src="photos/2.jpg" alt="和莎士比亚画像合照" width="1152" height="864" decoding="async"><span class="film-label"><span id="film-caption">我和莎士比亚</span><span id="film-count">01 / 10</span></span>
   </button></div>
   <div class="film-controls"><button type="button" id="film-prev" aria-label="上一张" data-zh="上一张" data-en="Previous" >←</button><button id="shuffle-photo" type="button"><span class="zh" lang="zh-CN">随便翻翻</span><span class="en" lang="en">Surprise me</span></button><button type="button" id="film-next" aria-label="下一张" data-zh="下一张" data-en="Next">→</button></div>
-</div></section>
+</div>
+  <dl class="interests">
+    <div>
+      <dt>
+        <svg aria-hidden="true" viewBox="0 0 20 20" shape-rendering="crispEdges">
+          <path fill="currentColor" d="M2 2h16v1h1v12h-1v1h-6v1h3v2H5v-2h3v-1H2v-1H1V3h1z"/>
+          <path fill="#8bcffa" d="M3 4h14v10H3z"/><path fill="#d3effc" d="M3 4h14v1H4v8H3z"/>
+          <path fill="currentColor" d="M5 6h2v1h1v1h1v2H8v1H7v1H5v-2h1V8H5zm5 4h5v2h-5z"/>
+        </svg>
+        <span class="zh" lang="zh-CN">研究兴趣</span><span class="en" lang="en">Research interests</span>
+      </dt>
+      <dd><span class="zh" lang="zh-CN">机器学习、NLP、Agent&nbsp;Harness、应用数学、数据库、QR</span><span class="en" lang="en">Machine learning, NLP, agent harnesses, applied mathematics, databases, quantitative research (QR)</span></dd>
+    </div>
+    <div>
+      <dt>
+        <svg aria-hidden="true" viewBox="0 0 20 20" shape-rendering="crispEdges">
+          <path fill="currentColor" d="M9 1h2v1h2v1h2v1h2v1h2v4h-1v6h1v2h1v2H0v-2h1v-2h1V9H1V5h2V4h2V3h2V2h2z"/>
+          <path fill="var(--paper)" d="M6 9h2v6H6zm6 0h2v6h-2z"/>
+          <path fill="#ffcb73" d="M9 3h2v1h2v1h2v1H5V5h2V4h2zM3 7h14v1H3zm0 2h2v6H3zm6 0h2v6H9zm6 0h2v6h-2zM3 16h14v1H3z"/>
+          <path fill="#fff0b8" d="M3 9h1v6H3zm6 0h1v6H9zm6 0h1v6h-1z"/>
+        </svg>
+        <span class="zh" lang="zh-CN">哲学</span><span class="en" lang="en">Philosophy</span>
+      </dt>
+      <dd><span class="zh" lang="zh-CN">休谟认识论、斯宾诺莎本体论、齐泽克与福柯的政治哲学、现代因果推断、荣格心理动力学</span><span class="en" lang="en">Hume’s epistemology, Spinoza’s ontology, the political philosophy of Žižek and Foucault, modern causal inference, Jungian psychodynamics</span></dd>
+    </div>
+    <div>
+      <dt>
+        <svg aria-hidden="true" viewBox="0 0 20 20" shape-rendering="crispEdges">
+          <path fill="currentColor" d="M13 1h6v6h-1v2h-2v2h-2v1h-2v1H8v1H7v1h1v1h1v3H1v-3h1v-1h1v-1H2v-2h3v-2h1V7h1V5h2V3h2V2h2z"/>
+          <path fill="#fb9380" d="M13 3h4v3h-1v1h-3v1h2v1h-2v1h-2v1H9v-1h1V9h1V8h1V7h1V6h-2v1h-1v1H9v1H8V7h1V6h1V5h2V4h1z"/>
+          <path fill="#ffe2b8" d="M13 3h4v1h-4zm-2 1h2v1h-2zM9 5h2v1H9z"/>
+          <path fill="#b4a1eb" d="M3 16h4v2H3z"/>
+        </svg>
+        <span class="zh" lang="zh-CN">文学</span><span class="en" lang="en">Literature</span>
+      </dt>
+      <dd><span class="zh" lang="zh-CN">英语诗歌、莎士比亚、当代中国文学、现代主义文学</span><span class="en" lang="en">Poetry in English, Shakespeare, contemporary Chinese literature, modernist literature</span></dd>
+    </div>
+  </dl>
+</section>
 
 <section class="container chapter journal" id="writing" aria-labelledby="journal-title"><div><h2 id="journal-title"><span class="zh" lang="zh-CN">随笔与诗</span><span class="en" lang="en">Notes & verse</span></h2><blockquote class="epigraph" lang="en">I am the god of words,<br>the devil of peace within,</blockquote><img class="writer-room" src="art/desk.png" loading="lazy" alt="" width="1536" height="1024">
 <button id="room-page" type="button" aria-haspopup="dialog"><span class="zh" lang="zh-CN">“是的，我有一个空间，它总是播放各种音乐……有一大堆书摆在地上，而我坐在这些书的中间神游。”</span><span class="en" lang="en">“Yes, I have a room. There’s always music playing in it … There are books all over the floor, and I sit among them and let my mind wander.”</span><small><span class="zh" lang="zh-CN">2024 年随想，第一页 ↗</span><span class="en" lang="en">2024 journal, page one ↗</span></small></button></div>
